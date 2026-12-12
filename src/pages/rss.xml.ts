@@ -8,6 +8,7 @@ export async function GET(context: APIContext) {
     title: SITE.title,
     description: SITE.description,
     site: context.site!,
+    trailingSlash: false, // /blog/slug, not /blog/slug/ (which 404s with file-style pages)
     items: posts.map((p) => ({
       title: p.data.title,
       pubDate: p.data.date,

@@ -13,7 +13,8 @@ interface Props {
 }
 const { title, description = SITE.description, image = '/images/me.jpeg', active, bodyClass = '', type = 'website' } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// pages build to /about.html etc. but are served as /about, so drop the extension in canonical URLs
+const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/', Astro.site);
 const ogImage = new URL(image, Astro.site);
 const current = active ?? '';
 ---
