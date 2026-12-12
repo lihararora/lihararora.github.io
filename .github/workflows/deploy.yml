@@ -33,6 +33,12 @@ jobs:
             test -f "dist/$f" || { echo "missing dist/$f"; exit 1; }
           done
           ls dist dist/blog
+      - name: Save the built site for preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          retention-days: 7
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         with:
