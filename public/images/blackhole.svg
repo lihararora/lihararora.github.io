@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 40">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0.25" stop-color="#f1d597" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#d9b26a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="disk" x1="0" x2="1">
+      <stop offset="0" stop-color="#b8653a" stop-opacity="0"/>
+      <stop offset="0.22" stop-color="#e8a868" stop-opacity="0.8"/>
+      <stop offset="0.5" stop-color="#fff0cf"/>
+      <stop offset="0.78" stop-color="#e8a868" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#b8653a" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="0.7"/></filter>
+  </defs>
+  <style>
+    .spark { stroke-dasharray: 0.4 3.6; stroke-linecap: round; animation: turn 6s linear infinite; }
+    .spark.far { animation-duration: 8s; animation-direction: reverse; }
+    @keyframes turn { to { stroke-dashoffset: -64; } }
+    @media (prefers-reduced-motion: reduce) { .spark { animation: none; } }
+  </style>
+  <ellipse cx="32" cy="20" rx="24" ry="19" fill="url(#glow)"/>
+  <!-- far side of the disk, behind the hole -->
+  <path d="M2 20 A30 8 0 0 1 62 20" fill="none" stroke="url(#disk)" stroke-width="3.6" opacity="0.75" filter="url(#soft)"/>
+  <path class="spark far" d="M2 20 A30 8 0 0 1 62 20" fill="none" stroke="#fff6e0" stroke-width="1" opacity="0.5"/>
+  <!-- light bent up and over the top, hugging the hole -->
+  <path d="M19.2 20 A12.8 12.6 0 0 1 44.8 20" fill="none" stroke="#ffe2a8" stroke-width="2.6" opacity="0.9" filter="url(#soft)"/>
+  <!-- the dark heart and its bright edge -->
+  <circle cx="32" cy="20" r="11.2" fill="#000" stroke="#fbe3ae" stroke-width="1.2"/>
+  <!-- near side of the disk, in front of the hole -->
+  <path d="M2 20 A30 8 0 0 0 62 20" fill="none" stroke="url(#disk)" stroke-width="4.2" filter="url(#soft)"/>
+  <path class="spark" d="M2 20 A30 8 0 0 0 62 20" fill="none" stroke="#fff6e0" stroke-width="1.1" opacity="0.65"/>
+</svg>

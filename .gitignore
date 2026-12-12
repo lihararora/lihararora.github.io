@@ -1,4 +1,8 @@
-.sass-cache
+node_modules/
+dist/
+.astro/
 _site/
+.sass-cache/
 .jekyll-cache/
 .DS_Store
+.env*

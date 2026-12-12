@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import quotes from '../data/quotes.json';
+---
+<Base title="Quotes to Live By" description="Words I keep coming back to." active="Quotes">
+  <section class="page-wrap">
+    <header class="article-head">
+      <h1>Quotes to Live By</h1>
+      <p class="lede">Words I keep coming back to.</p>
+    </header>
+    <div class="quote-grid">
+      {quotes.map((q, i) => (
+        <figure class="quote-card" style={`--d:${(i % 7) * 0.08}s`}>
+          <blockquote>“{q.text}”</blockquote>
+          <figcaption>{q.by}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+</Base>

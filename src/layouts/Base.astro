@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import { SITE, NAV, SOCIAL, PROJECTS, linkAttrs } from '../lib/site';
+import BrandMark from '../components/BrandMark.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  active?: string;
+  bodyClass?: string;
+  type?: 'website' | 'article';
+}
+const { title, description = SITE.description, image = '/images/me.jpeg', active, bodyClass = '', type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const current = active ?? '';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@lihararora" />
+    <meta name="theme-color" content="#05040d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href="/fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Analytics: Cloudflare Web Analytics is injected at the Cloudflare edge, no snippet needed. -->
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">Skip to content</a>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="nebula" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/"><BrandMark /><span class="brand-name">{SITE.title}</span></a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        {NAV.map((n) => <a href={n.href} {...linkAttrs(n.href)} aria-current={current === n.label ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <a class="brand" href="/"><BrandMark /><span class="brand-name">{SITE.title}</span></a>
+          <p class="muted">{SITE.tagline}</p>
+        </div>
+        <div class="footer-links">
+          <div><h2>Elsewhere</h2>{SOCIAL.map((s) => <a href={s.href} {...linkAttrs(s.href)}>{s.label}</a>)}</div>
+          <div><h2>Also by me</h2>{PROJECTS.map((s) => <a href={s.href} {...linkAttrs(s.href)}>{s.label}</a>)}</div>
+        </div>
+      </div>
+      <p class="fine muted">&copy; {new Date().getFullYear()} Rahil Arora. Opinions are my own and not those of any employer. <a href="/privacy">Privacy</a> · <a href="/rss.xml">RSS</a></p>
+    </footer>
+    <script>
+      import '../scripts/sky.js';
+    </script>
+  </body>
+</html>

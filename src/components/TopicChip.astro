@@ -1,0 +1,6 @@
+---
+import { TOPICS } from '../lib/site';
+interface Props { topic: keyof typeof TOPICS }
+const r = TOPICS[Astro.props.topic];
+---
+<span class="chip" style={`--c:${r.color}`}><i class="dot"></i>{r.label}</span>

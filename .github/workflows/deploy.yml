@@ -1,0 +1,50 @@
+name: Build and deploy
+
+on:
+  push:          # build every branch, so a broken build is caught before it reaches master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - name: Build
+        run: npm run build
+      - name: Check key pages exist
+        run: |
+          for f in index.html blog.html about.html quotes.html security-resources.html privacy.html 404.html rss.xml \
+                   sitemap-index.xml CNAME favicon.svg cosmos/index.html blog/price-of-being-understood.html; do
+            test -f "dist/$f" || { echo "missing dist/$f"; exit 1; }
+          done
+          ls dist dist/blog
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

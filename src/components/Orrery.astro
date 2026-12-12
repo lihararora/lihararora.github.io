@@ -1,0 +1,15 @@
+---
+import { TOPICS } from '../lib/site';
+// Three orbits around a sun: Mind, Body and Soul.
+const PLANETS = [
+  { label: 'Mind', color: TOPICS.mind.color },
+  { label: 'Body', color: TOPICS.body.color },
+  { label: 'Soul', color: '#c9a6ff' },
+];
+---
+<div class="orrery" role="img" aria-label="Three planets orbiting a sun: mind, body and soul">
+  <div class="sun"></div>
+  {PLANETS.map((p, i) => (
+    <div class={`orbit o${i + 1}`}><span class="planet" style={`--c:${p.color}`}><span>{p.label}</span></span></div>
+  ))}
+</div>

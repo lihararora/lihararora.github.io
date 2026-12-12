@@ -1,0 +1,31 @@
+---
+import { TOPICS, excerpt, readingMinutes, fmtDate, type Post } from '../lib/site';
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+const years = new Map<number, Post[]>();
+for (const p of posts) {
+  const y = p.data.date.getUTCFullYear();
+  years.set(y, [...(years.get(y) ?? []), p]);
+}
+---
+<div class="chart">
+  {[...years].map(([year, list]) => (
+    <div class="year-group">
+      <h2 class="year">{year}</h2>
+      <ol class="posts">
+        {list.map((p) => (
+          <li class="post-row" data-topic={p.data.topic} style={`--c:${TOPICS[p.data.topic].color}`}>
+            <a href={`/blog/${p.id}`}>
+              <i class="star" aria-hidden="true"></i>
+              <div class="row-copy">
+                <h3>{p.data.title}</h3>
+                <p>{excerpt(p, 28)}</p>
+              </div>
+              <span class="row-meta">{fmtDate(p.data.date, { month: 'short', day: 'numeric' })}<br /><small>{TOPICS[p.data.topic].label} · {readingMinutes(p)} min</small></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+</div>
