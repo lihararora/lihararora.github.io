@@ -98,8 +98,6 @@
 
   const sky = document.getElementById('sky');
   if (sky) starfield(sky);
-  const mini = document.querySelector('.mini-cosmos');
-  if (mini) starfield(mini, { density: 1 / 1400, parallax: false, shooting: false, links: true });
 
   // ------------------------------------------------------------ mobile nav
   const toggle = document.querySelector('.nav-toggle');

@@ -47,7 +47,7 @@ const current = active ?? '';
     <div class="nebula" aria-hidden="true"></div>
 
     <header class="topbar">
-      <a class="brand" href="/"><BrandMark /><span class="brand-name">{SITE.title}</span></a>
+      <a class="brand" href="/" aria-label={`${SITE.title}, home`}><BrandMark /></a>
       <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
       <nav class="nav" id="site-nav" aria-label="Main">
         {NAV.map((n) => <a href={n.href} {...linkAttrs(n.href)} aria-current={current === n.label ? 'page' : undefined}>{n.label}</a>)}

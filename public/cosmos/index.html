@@ -20,10 +20,10 @@
   <style id="home-brand-style">
     .home-brand { display: inline-flex; align-items: center; gap: 10px; flex: none; text-decoration: none; color: var(--ink); }
     .home-brand img { width: 54px; height: 34px; filter: drop-shadow(0 0 10px rgba(217, 178, 106, 0.25)); }
-    .home-brand span { font-family: var(--serif); font-size: 23px; font-weight: 500; letter-spacing: 0.04em; transition: color 0.2s; }
-    .home-brand:hover span, .home-brand:focus-visible span { color: var(--gold-2); }
-    @media (max-width: 760px) { .home-brand span { display: none; } }
+    .home-brand img { transition: filter 0.2s; }
+    .home-brand:hover img, .home-brand:focus-visible img { filter: drop-shadow(0 0 14px rgba(241, 213, 151, 0.6)); }
   </style>
+  <script>try { localStorage.setItem('cosmos-intro-seen', '1'); } catch (e) {}</script>
 </head>
 <body>
   <div id="app" class="booting">
@@ -32,7 +32,7 @@
     <div id="tooltip" aria-hidden="true"></div>
 
     <header class="topbar">
-      <a class="home-brand" href="/" aria-label="Rahil Arora, back to the home page"><img src="/images/blackhole.svg" alt="" width="54" height="34"><span>Rahil Arora</span></a>
+      <a class="home-brand" href="/" aria-label="Rahil Arora, back to the home page"><img src="/images/blackhole.svg" alt="" width="54" height="34"></a>
       <span id="brand" hidden></span>
       <div class="search" role="search">
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>

@@ -16,19 +16,20 @@ const STYLE = `
   <style id="home-brand-style">
     .home-brand { display: inline-flex; align-items: center; gap: 10px; flex: none; text-decoration: none; color: var(--ink); }
     .home-brand img { width: 54px; height: 34px; filter: drop-shadow(0 0 10px rgba(217, 178, 106, 0.25)); }
-    .home-brand span { font-family: var(--serif); font-size: 23px; font-weight: 500; letter-spacing: 0.04em; transition: color 0.2s; }
-    .home-brand:hover span, .home-brand:focus-visible span { color: var(--gold-2); }
-    @media (max-width: 760px) { .home-brand span { display: none; } }
+    .home-brand img { transition: filter 0.2s; }
+    .home-brand:hover img, .home-brand:focus-visible img { filter: drop-shadow(0 0 14px rgba(241, 213, 151, 0.6)); }
   </style>`;
-// Rahil Arora's mark and name replace the Sanatan Cosmos title and take the visitor home.
+// Rahil Arora's black hole mark replaces the Sanatan Cosmos title and takes the visitor home.
 // Sanatan Cosmos's script binds a click handler to #brand, so a hidden stand-in keeps it happy.
-const HOME_BRAND = `<a class="home-brand" href="/" aria-label="Rahil Arora, back to the home page"><img src="/images/blackhole.svg" alt="" width="54" height="34"><span>Rahil Arora</span></a>
+const HOME_BRAND = `<a class="home-brand" href="/" aria-label="Rahil Arora, back to the home page"><img src="/images/blackhole.svg" alt="" width="54" height="34"></a>
       <span id="brand" hidden></span>`;
 
 const indexPath = path.join(out, 'index.html');
 let html = fs.readFileSync(indexPath, 'utf8');
 const brand = /<a class="brand" href="#" id="brand"[\s\S]*?<\/a>/;
 if (!brand.test(html)) throw new Error('Could not find the Sanatan Cosmos title in its top bar');
-html = html.replace('</head>', `${STYLE}\n</head>`).replace(brand, HOME_BRAND);
+// Visitors arriving from the main site go straight into the map: mark the intro as seen before main.js runs.
+const SKIP_INTRO = `\n  <script>try { localStorage.setItem('cosmos-intro-seen', '1'); } catch (e) {}</script>`;
+html = html.replace('</head>', `${STYLE}${SKIP_INTRO}\n</head>`).replace(brand, HOME_BRAND);
 fs.writeFileSync(indexPath, html);
 console.log(`Synced Sanatan Cosmos from ${src} into public/cosmos (top bar links home)`);
