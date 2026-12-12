@@ -1,6 +1,6 @@
 ---
 title: Quotes To Live By
-featured_image: /images/demo/demo-square.jpg
+featured_image: /images/peace.jpeg
 ---
 
 ![](/images/peace.jpeg)

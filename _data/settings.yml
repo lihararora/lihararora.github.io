@@ -14,8 +14,6 @@ menu_settings:
       url: '/'
     - title: 'About'
       url: '/about'
-#    - title: 'Projects'
-#      url: '/projects/'
     - title: 'Security Resources'
       url: '/security-resources'
     - title: 'Quotes To Live By'

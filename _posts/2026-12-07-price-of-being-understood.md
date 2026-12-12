@@ -7,6 +7,8 @@ title: The Price of Being Understood
 
 Most of us spend years explaining ourselves to people who have already made up their minds about who we are. When we feel misread, we assume we used the wrong words. [Carl Jung](https://en.wikipedia.org/wiki/Carl_Jung) saw a harder truth: people rarely see us as we are. They see us through the lens their own minds allow.
 
+<!--more-->
+
 Every interaction holds two realities: who you truly are, and the role others assign to you. Jung called this **projection**. People place their own fears, insecurities, and desires onto you. Once a label is set, their minds keep what fits and discard the rest.
 
 To fit these roles, we build what Jung called the **persona**, a mask that earns acceptance. At first it protects you. Over time it traps you. Socializing leaves you drained not from talking, but from performing. The parts that do not fit the mask do not vanish. Jung called this buried part the **shadow**. It surfaces as sudden resentment, numbness, or the loneliness of being loved only for a careful copy of yourself. That is why solitude feels like relief. Alone, the performance stops, and the buried self finally has room to breathe.

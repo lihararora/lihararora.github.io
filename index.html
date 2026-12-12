@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Home
-featured_image: /images/demo/demo-landscape.jpg
+featured_image: /images/flower.jpeg
 ---
 
 <section class="blog single">
@@ -22,7 +22,7 @@ featured_image: /images/demo/demo-landscape.jpg
 			{% endif %}
 
 			<div class="blog-post__content">
-				<p>{{ post.excerpt| truncatewords: 80  }}</p>
+				{{ post.excerpt }}
 				<p><a href="{{ post.url | relative_url }}" class="button">Read More</a>
 			</div>
 

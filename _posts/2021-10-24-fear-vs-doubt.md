@@ -7,6 +7,8 @@ title: Fear vs Doubt
 
 In this short post, I’ll share why I think fear is generally good and self-doubt is not. This post is inspired by one of the chapters in the book [Winning: The Unforgiving Race to Greatness](https://timgrover.com/winning/) by Tim Grover where Tim makes some very convincing arguments in favor of Fear and how it is very common in top athletes he’s trained.
 
+<!--more-->
+
 `"Fear is excitement without breath."` <cite>- Robert Heller</cite>
 
 Fear is of something unknown, while self-doubt often arises as a result of negative thoughts inside your head. I like the phrase "understanding your fear" better than “overcoming your fear”. I believe that one can understand the fear by understanding the “unknown” better. This process of understanding the “unknown” and efforts you put into it is what makes you better/stronger. Healing self-doubt on the other hand requires much more effort, constant feedback, and proper discipline.  

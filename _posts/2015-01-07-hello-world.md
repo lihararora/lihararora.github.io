@@ -15,6 +15,8 @@ interesting, as I'm currently enjoying most of my time with my family in India.
 Anyways, I'll just give a quick introduction to what you can expect from the
 website.
 
+<!--more-->
+
 This site is an attempt to improve my knowledge and writing skills, by
 contributing something useful, back to the security community. It will also act
 as a useful resource for the beginners who are interested in topics such as

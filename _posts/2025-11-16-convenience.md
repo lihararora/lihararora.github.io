@@ -11,6 +11,8 @@ We have been conditioned to see convenience as the ultimate good — instant del
 
 But this obsession with a friction-free life is the most expensive thing we consume. Convenience rarely comes free; it simply shifts the burden onto three critical areas: our health, our planet, and our mental well-being.
 
+<!--more-->
+
 ### The Hidden Costs of Convenience
 
 #### Cost to the Body
