@@ -2,12 +2,12 @@
 layout: ../layouts/PageLayout.astro
 title: About
 portrait: /images/me.jpeg
-description: Rahil Arora is a security professional in the Seattle area, focused on product security, cloud security and red teaming.
+description: Rahil Arora is a security professional in the Seattle area, focused on product security, cloud security and vulnerability management.
 ---
 
-I'm Rahil Arora, a security professional based in the Seattle area. My work centres on product and web application security, cloud security and red teaming. I hold a Master's in Security Informatics from the [Johns Hopkins University Information Security Institute](https://isi.jhu.edu).
+I'm Rahil Arora, a security professional based in the Seattle area. My work centres on product and web application security, cloud security and vulnerability management. I hold a Master's in Security Informatics from the [Johns Hopkins University Information Security Institute](https://isi.jhu.edu).
 
-Outside of security, I care about fitness and mindfulness. I play tennis and table tennis, run, and train with [Les Mills BODYCOMBAT](https://www.lesmills.com/us/workouts/fitness-classes/bodycombat/). I write here about security, the body and the mind.
+Outside of security, I care about fitness and mindfulness. I enjoy running, tennis, table tennis and [Les Mills BODYCOMBAT](https://www.lesmills.com/us/workouts/fitness-classes/bodycombat/). I write here about security, the body and the mind.
 
 For professional enquiries or my CV, [email me](mailto:contact@rahilarora.com) or connect on [LinkedIn](https://www.linkedin.com/in/lihararora/).
 
