@@ -13,3 +13,15 @@ const PLANETS = [
     <div class={`orbit o${i + 1}`}><span class="planet" style={`--c:${p.color}`}><span>{p.label}</span></span></div>
   ))}
 </div>
+
+<script is:inline>
+  // Spread the planets out on every visit: a random rotation, 120 degrees apart, with a little jitter.
+  // Inline so it runs before the first paint (no jump). Without JS the CSS defaults are already spread.
+  (function () {
+    var base = Math.random() * 360;
+    document.querySelectorAll('.orrery .orbit').forEach(function (o, i) {
+      var a = (base + i * 120 + (Math.random() - 0.5) * 40) % 360;
+      o.style.setProperty('--a', a.toFixed(1) + 'deg');
+    });
+  })();
+</script>

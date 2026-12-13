@@ -124,16 +124,18 @@ section.page-wrap:first-child { margin-top: clamp(40px, 7vw, 90px); }
 }
 .orbit {
   position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1px solid var(--line-2);
-  transform: translate(-50%, -50%) rotate(0deg);
+  /* --a is the planet's starting angle; the animation turns a full circle from there */
+  transform: translate(-50%, -50%) rotate(var(--a));
   animation-name: orbit; animation-timing-function: linear; animation-iteration-count: infinite;
 }
-.orbit.o1 { width: 46%; height: 46%; --dur: 38s; --delay: -24s; }
-.orbit.o2 { width: 72%; height: 72%; --dur: 64s; --delay: -12s; animation-direction: reverse; border-style: dashed; }
-.orbit.o3 { width: 98%; height: 98%; --dur: 96s; --delay: -66s; }
-.orbit, .orbit .planet { animation-duration: var(--dur); animation-delay: var(--delay); }
+.orbit.o1 { width: 46%; height: 46%; --dur: 38s; --a: 30deg; }
+.orbit.o2 { width: 72%; height: 72%; --dur: 64s; --a: 150deg; animation-direction: reverse; border-style: dashed; }
+.orbit.o3 { width: 98%; height: 98%; --dur: 96s; --a: 270deg; }
+.orbit, .orbit .planet { animation-duration: var(--dur); }
 .planet {
   position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #fff, var(--c) 55%); box-shadow: 0 0 22px var(--c);
+  transform: rotate(calc(-1 * var(--a))); /* keeps the label upright */
   animation-name: counter; animation-timing-function: linear; animation-iteration-count: infinite;
 }
 .orbit.o2 .planet { animation-direction: reverse; }
@@ -252,8 +254,8 @@ section.page-wrap:first-child { margin-top: clamp(40px, 7vw, 90px); }
 
 /* ---------------------------------------------------------------- motion */
 @keyframes spin { to { transform: rotate(360deg); } }
-@keyframes orbit { to { transform: translate(-50%, -50%) rotate(360deg); } }
-@keyframes counter { to { transform: rotate(-360deg); } }
+@keyframes orbit { from { transform: translate(-50%, -50%) rotate(var(--a)); } to { transform: translate(-50%, -50%) rotate(calc(var(--a) + 360deg)); } }
+@keyframes counter { from { transform: rotate(calc(-1 * var(--a))); } to { transform: rotate(calc(-1 * var(--a) - 360deg)); } }
 @keyframes breathe { 50% { box-shadow: 0 0 110px 30px rgba(217, 178, 106, 0.26); } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) {
