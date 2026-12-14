@@ -81,6 +81,14 @@ export class Cosmos {
     renderer.setAnimationLoop(this.loop);
   }
 
+  // Stop drawing while a full-screen view covers the sky (saves battery), and resume without a time jump.
+  setPaused(on) {
+    if (on === !!this.paused) return;
+    this.paused = on;
+    this.renderer.setAnimationLoop(on ? null : this.loop);
+    if (!on) this.clock.getDelta();
+  }
+
   on(ev, fn) { (this.listeners[ev] ||= []).push(fn); }
   emit(ev, ...a) { (this.listeners[ev] || []).forEach((f) => f(...a)); }
 

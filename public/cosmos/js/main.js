@@ -4,6 +4,7 @@ import { Graph } from './graph.js';
 import { Cosmos } from './cosmos.js';
 import { Labels } from './labels.js';
 import { esc, chip, SearchBox, renderCard, Sheet } from './ui.js';
+import { Kalachakra } from './kalachakra.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -109,6 +110,14 @@ function setupChrome() {
   $$('[data-panel]').forEach((b) => b.addEventListener('click', () => togglePanel(b.dataset.panel)));
   $$('[data-close]').forEach((b) => b.addEventListener('click', () => (b.dataset.close === 'card' ? deselect() : closePanel())));
   $('#brand').addEventListener('click', (e) => { e.preventDefault(); resetView(); });
+
+  // wheel of the ages
+  state.ages = new Kalachakra(app, graph, {
+    onOpen: () => { if (state.mode !== 'explore') exitMode(); deselect(); closePanel(true); app.classList.add('ages-open'); setHash('ages'); setTimeout(() => state.ages.isOpen && state.cosmos.setPaused(true), 400); },
+    onClose: () => { state.cosmos.setPaused(false); app.classList.remove('ages-open'); if (location.hash === '#ages') setHash(''); },
+    onSelect: (i) => setTimeout(() => select(i), 60),
+  });
+  $$('[data-ages]').forEach((b) => b.addEventListener('click', () => state.ages.open()));
 
   // sheets
   state.cardSheet = new Sheet($('#card'), { onClose: () => { if (state.selected != null && !state.closingCard) deselect(); } });
@@ -806,6 +815,8 @@ function panelAbout(body) {
 function handleRoute(initial) {
   const { graph } = state;
   const p = new URLSearchParams(location.hash.slice(1));
+  if (p.has('ages')) { state.ages.open(); return true; }
+  if (state.ages?.isOpen) state.ages.close();
   if (p.get('layout') && graph.schema.layouts.some((l) => l.key === p.get('layout'))) setLayout(p.get('layout'));
   if (p.get('node') && graph.idx(p.get('node')) != null) {
     if (initial) state.cosmos.camera.position.set(0, 700, 2600);
