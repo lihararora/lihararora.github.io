@@ -5,6 +5,8 @@ import { Cosmos } from './cosmos.js';
 import { Labels } from './labels.js';
 import { esc, chip, SearchBox, renderCard, Sheet } from './ui.js';
 import { Kalachakra } from './kalachakra.js';
+import { Samsara } from './samsara.js';
+import { Chakras } from './chakras.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -111,13 +113,27 @@ function setupChrome() {
   $$('[data-close]').forEach((b) => b.addEventListener('click', () => (b.dataset.close === 'card' ? deselect() : closePanel())));
   $('#brand').addEventListener('click', (e) => { e.preventDefault(); resetView(); });
 
-  // wheel of the ages
-  state.ages = new Kalachakra(app, graph, {
-    onOpen: () => { if (state.mode !== 'explore') exitMode(); deselect(); closePanel(true); app.classList.add('ages-open'); setHash('ages'); setTimeout(() => state.ages.isOpen && state.cosmos.setPaused(true), 400); },
-    onClose: () => { state.cosmos.setPaused(false); app.classList.remove('ages-open'); if (location.hash === '#ages') setHash(''); },
+  // the three wheels: of time, of life, and of the subtle body. Each is a full-screen view with its own link.
+  const wheelHooks = (key) => ({
+    onOpen: () => {
+      for (const [k, w] of Object.entries(state.wheels)) if (k !== key && w.isOpen) w.close();
+      if (state.mode !== 'explore') exitMode();
+      deselect(); closePanel(true); app.classList.add('wheel-open'); setHash(key);
+      setTimeout(() => state.wheels[key].isOpen && state.cosmos.setPaused(true), 400);
+    },
+    onClose: () => {
+      if (Object.values(state.wheels).some((w) => w.isOpen)) return;
+      state.cosmos.setPaused(false); app.classList.remove('wheel-open');
+      if (location.hash === '#' + key) setHash('');
+    },
     onSelect: (i) => setTimeout(() => select(i), 60),
   });
-  $$('[data-ages]').forEach((b) => b.addEventListener('click', () => state.ages.open()));
+  state.wheels = {
+    ages: new Kalachakra(app, graph, wheelHooks('ages')),
+    samsara: new Samsara(app, graph, wheelHooks('samsara')),
+    chakras: new Chakras(app, graph, wheelHooks('chakras')),
+  };
+  state.ages = state.wheels.ages;
 
   // sheets
   state.cardSheet = new Sheet($('#card'), { onClose: () => { if (state.selected != null && !state.closingCard) deselect(); } });
@@ -388,7 +404,7 @@ function openPanel(name) {
   $$('[data-panel]').forEach((b) => b.classList.toggle('on', b.dataset.panel === name));
   const body = $('#panel-body');
   body.innerHTML = '';
-  ({ filters: panelFilters, connect: panelConnect, journeys: panelJourneys, quiz: panelQuiz, about: panelAbout })[name](body);
+  ({ filters: panelFilters, connect: panelConnect, wheels: panelWheels, journeys: panelJourneys, quiz: panelQuiz, about: panelAbout })[name](body);
   body.scrollTop = 0;
   if (isMobile() && state.selected != null) { state.closingCard = true; state.cardSheet.set('closed'); state.closingCard = false; }
   state.panelSheet.set(isMobile() ? (name === 'quiz' || name === 'about' ? 'full' : 'peek') : 'full');
@@ -628,6 +644,25 @@ function exitMode() {
 }
 
 // ---- Journeys
+// ---- Wheels: time, life and the subtle body
+const WHEEL_ICONS = {
+  ages: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="2.2" /><path d="M12 3.5v6.3M12 14.2v6.3M3.5 12h6.3M14.2 12h6.3" /></svg>',
+  samsara: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3" /><path d="M12 3.5v5.5M20.5 12H15M12 20.5V15M3.5 12H9" /><circle cx="12" cy="3.5" r="1.3" /><circle cx="18" cy="6" r="1" /><circle cx="6" cy="18" r="1" /></svg>',
+  chakras: '<svg viewBox="0 0 24 24"><path d="M12 2.5v19" /><circle cx="12" cy="4" r="1.6" /><circle cx="12" cy="7.5" r="1.4" /><circle cx="12" cy="10.5" r="1.4" /><circle cx="12" cy="13.5" r="1.4" /><circle cx="12" cy="16.5" r="1.4" /><circle cx="12" cy="19.5" r="1.6" /></svg>',
+};
+function panelWheels(body) {
+  const cards = [
+    ['ages', 'Wheel of the Ages', 'The yugas and cosmic time, from the life of Brahma down to this moment in Kali Yuga.'],
+    ['samsara', 'Wheel of Life', 'One life through its sixteen rites and four stages, and the two roads that open at death.'],
+    ['chakras', 'The Subtle Body', 'The seven lotuses along the spine, and Kundalini rising to meet Shiva.'],
+  ];
+  body.innerHTML = `
+    <h3 class="panel-title">Wheels</h3>
+    <p class="panel-lede"><em>Chakra</em> means wheel. Three ways of seeing time, life and the self turn.</p>
+    <div class="wheel-list">${cards.map(([k, t, d]) => `<button class="wheel-card" data-wheel="${k}">${WHEEL_ICONS[k]}<span class="w-title">${t}</span><span class="w-sub">${d}</span></button>`).join('')}</div>`;
+  body.addEventListener('click', (e) => { const w = e.target.closest('[data-wheel]'); if (w) state.wheels[w.dataset.wheel].open(); });
+}
+
 function panelJourneys(body) {
   const { graph } = state;
   body.innerHTML = `
@@ -815,8 +850,8 @@ function panelAbout(body) {
 function handleRoute(initial) {
   const { graph } = state;
   const p = new URLSearchParams(location.hash.slice(1));
-  if (p.has('ages')) { state.ages.open(); return true; }
-  if (state.ages?.isOpen) state.ages.close();
+  for (const k of Object.keys(state.wheels)) if (p.has(k)) { state.wheels[k].open(); return true; }
+  for (const w of Object.values(state.wheels)) if (w.isOpen) w.close();
   if (p.get('layout') && graph.schema.layouts.some((l) => l.key === p.get('layout'))) setLayout(p.get('layout'));
   if (p.get('node') && graph.idx(p.get('node')) != null) {
     if (initial) state.cosmos.camera.position.set(0, 700, 2600);

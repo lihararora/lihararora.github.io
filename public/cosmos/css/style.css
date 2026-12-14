@@ -526,3 +526,90 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 0.86em; color: va
   .kc-centre .kc-big { font-size: 54px; }
   .kc-centre .kc-sub { font-size: 30px; }
 }
+
+/* ---------------------------------------------------------------- lenses: Wheel of Life, Subtle Body */
+.lens-sub { margin: 4px 0 0; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--gold); }
+.lens-native { font-family: var(--deva); font-size: 0.62em; color: var(--gold); margin-left: 8px; font-weight: 400; }
+.kc-zoom.lens-controls { white-space: nowrap; }
+.lens [data-part] { cursor: pointer; outline: none; }
+.lens .kc-stage { padding-bottom: 58px; }
+.lens .kc-zoom { bottom: 0; }
+
+/* wheel of life */
+.sm-rim { fill: none; stroke: rgba(217, 178, 106, 0.28); stroke-width: 1.2; }
+.sm-band { fill: rgba(217, 178, 106, 0.3); stroke: none; transition: fill 0.2s; }
+.sm-band.child { fill: rgba(237, 230, 214, 0.12); }
+.sm-band:hover, .sm-band:focus-visible { fill: rgba(217, 178, 106, 0.5); }
+.sm-band.on { fill: rgba(241, 213, 151, 0.78); filter: drop-shadow(0 0 10px rgba(241, 213, 151, 0.6)); }
+.sm-gap { fill: none; stroke: rgba(157, 178, 255, 0.35); stroke-dasharray: 3 5; }
+.sm-bandlab { font-family: var(--serif); font-size: 19px; letter-spacing: 0.04em; fill: var(--ink); pointer-events: none; }
+.sm-bead circle:first-child { fill: #0b0920; stroke: var(--gold); stroke-width: 2; transition: all 0.2s; }
+.sm-bead .hit { fill: transparent; stroke: none; }
+.sm-bead:hover circle:first-child, .sm-bead:focus-visible circle:first-child { fill: var(--gold); }
+.sm-bead.on circle:first-child { fill: var(--gold-2); stroke: #fff; filter: drop-shadow(0 0 8px var(--gold-2)); }
+.sm-beadlab { font-size: 17px; pointer-events: none; }
+.sm-spoke { stroke: rgba(217, 178, 106, 0.35); stroke-width: 1.2; }
+.sm-spoke.moksha { stroke: rgba(241, 213, 151, 0.75); stroke-dasharray: 3 4; }
+.sm-aim text { font-family: var(--serif); font-size: 22px; fill: var(--ink-2); transition: fill 0.2s; }
+.sm-aim .hit { fill: transparent; stroke: none; }
+.sm-aim:hover text, .sm-aim.on text { fill: var(--gold-2); }
+.sm-hub circle { fill: rgba(241, 213, 151, 0.1); stroke: var(--gold); stroke-width: 1.4; }
+.sm-hub text { font-family: var(--serif); font-size: 19px; font-style: italic; fill: var(--gold-2); }
+.sm-hub.on circle { fill: rgba(241, 213, 151, 0.3); }
+.sm-road { fill: none; stroke-width: 2.2; pointer-events: none; }
+.sm-road.pitri { stroke: rgba(157, 178, 255, 0.7); stroke-dasharray: 6 6; }
+.sm-road.deva { stroke: var(--gold-2); stroke-dasharray: 2 6; stroke-linecap: round; }
+.sm-road-hit { fill: none; stroke: transparent; stroke-width: 26; }
+.sm-moon path { fill: #c9d4ff; stroke: none; filter: drop-shadow(0 0 8px rgba(157, 178, 255, 0.8)); }
+.sm-sun circle { fill: var(--gold-2); stroke: none; filter: drop-shadow(0 0 14px var(--gold-2)); }
+.sm-sun line { stroke: var(--gold-2); stroke-width: 2; }
+.sm-roadlab { font-family: var(--serif); font-size: 18px; font-style: italic; pointer-events: none; }
+.sm-roadlab.deva { fill: var(--gold-2); }
+.sm-roadlab.pitri { fill: #b9c6ff; }
+.sm-orbit { fill: none; stroke: none; }
+.sm-jiva { fill: #fff; stroke: none; filter: drop-shadow(0 0 8px #fff); pointer-events: none; }
+
+/* subtle body */
+.ch-aura { fill: rgba(120, 100, 200, 0.07); stroke: rgba(217, 178, 106, 0.12); stroke-dasharray: 2 6; }
+.ch-sushumna { stroke: rgba(241, 213, 151, 0.55); stroke-width: 3; }
+.ch-nadi { fill: none; stroke-width: 2; }
+.ch-nadi.ida { stroke: rgba(185, 198, 255, 0.6); }
+.ch-nadi.pingala { stroke: rgba(244, 162, 89, 0.6); }
+.ch-nadilab { font-family: var(--serif); font-size: 17px; font-style: italic; fill: var(--ink-3); }
+.ch-lotus .ch-halo { fill: var(--c); opacity: 0; transition: opacity 0.5s; }
+.ch-lotus .ch-petal { fill: var(--c); fill-opacity: 0.32; stroke: var(--c); stroke-width: 1.2; transition: fill-opacity 0.4s; }
+.ch-lotus .ch-petal.inner { fill-opacity: 0.2; }
+.ch-lotus .ch-disc { fill: #0b0920; stroke: var(--c); stroke-width: 1.5; }
+.ch-yantra * { fill: none; stroke: var(--gold); stroke-width: 1.6; }
+.ch-yantra .fill { fill: var(--gold-2); stroke: none; }
+.ch-bija { font-family: var(--deva); font-size: 22px; fill: var(--gold-2); pointer-events: none; }
+.ch-name { font-family: var(--serif); font-size: 27px; fill: var(--ink); }
+.ch-gloss { font-family: var(--serif); font-size: 17px; font-style: italic; fill: var(--ink-3); }
+.ch-el { font-family: var(--sans); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; fill: var(--ink-3); }
+.ch-lotus:hover .ch-petal, .ch-lotus:focus-visible .ch-petal { fill-opacity: 0.6; }
+.ch-lotus.on .ch-halo, .ch-lotus.lit .ch-halo { opacity: 0.16; }
+.ch-lotus.on .ch-petal, .ch-lotus.lit .ch-petal { fill-opacity: 0.75; }
+.ch-lotus.on .ch-name { fill: var(--gold-2); }
+.ch-coil { fill: none; stroke: rgba(163, 217, 143, 0.75); stroke-width: 2.4; transition: opacity 1s; pointer-events: none; }
+.ch-coil.uncoiled { opacity: 0.15; }
+.ch-kundalini { pointer-events: none; }
+.lens-g.union .ch-lotus[data-chakra='sahasrara'] .ch-halo { opacity: 0.45; animation: breathe 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+/* the wheels chooser panel */
+.wheel-list { display: grid; gap: 10px; margin-top: 14px; }
+.wheel-card { display: grid; grid-template-columns: 54px 1fr; gap: 4px 14px; align-items: center; text-align: left; padding: 14px 16px; border-radius: 14px; box-shadow: 0 0 0 1px var(--line) inset; transition: box-shadow 0.2s, background 0.2s; }
+.wheel-card:hover { box-shadow: 0 0 0 1px rgba(217, 178, 106, 0.55) inset; background: rgba(217, 178, 106, 0.05); }
+.wheel-card svg { grid-row: span 2; width: 54px; height: 54px; color: var(--gold); }
+.wheel-card .w-title { font-family: var(--serif); font-size: 22px; color: var(--ink); }
+.wheel-card .w-sub { font-size: 12.5px; color: var(--ink-3); line-height: 1.4; }
+@media (max-width: 760px) {
+  .lens-sub { font-size: 15px; }
+  .sm-beadlab { font-size: 25px; }
+  .sm-bandlab { font-size: 22px; }
+  .sm-aim text { font-size: 25px; }
+  .lens .kc-stage { padding-bottom: 50px; height: min(118vw, 60dvh); }
+  .sm-roadlab { font-size: 22px; }
+  .ch-name { font-size: 32px; }
+  .ch-gloss { font-size: 21px; }
+  .lens .kc-zoom .btn { padding: 0 10px; }
+}

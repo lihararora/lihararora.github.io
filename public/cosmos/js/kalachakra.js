@@ -412,4 +412,4 @@ export class Kalachakra {
 }
 
 function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
-export { LEVELS, PROLOGUE, SCENES };
+export { LEVELS, PROLOGUE, SCENES, pt, seg, radial };
