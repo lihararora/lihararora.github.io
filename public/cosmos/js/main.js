@@ -7,6 +7,7 @@ import { esc, chip, SearchBox, renderCard, Sheet } from './ui.js';
 import { Kalachakra } from './kalachakra.js';
 import { Samsara } from './samsara.js';
 import { Chakras } from './chakras.js';
+import { Sky } from './sky.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -132,6 +133,7 @@ function setupChrome() {
     ages: new Kalachakra(app, graph, wheelHooks('ages')),
     samsara: new Samsara(app, graph, wheelHooks('samsara')),
     chakras: new Chakras(app, graph, wheelHooks('chakras')),
+    sky: new Sky(app, graph, wheelHooks('sky')),
   };
   state.ages = state.wheels.ages;
 
@@ -385,7 +387,7 @@ function setLayout(key) {
   $$('#layout-buttons button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.layout === key)));
   cosmos.clearTrails();
   const label = state.graph.schema.layouts.find((l) => l.key === key).label;
-  toast(key === 'era' ? 'Wheel of Time: the Timeless at the hub, the ages around it' : key === 'type' ? 'Gathered by kind' : 'Gathered into galaxies');
+  toast(key === 'era' ? 'Arranged in time: the Timeless at the hub, the ages around it' : key === 'type' ? 'Gathered by kind' : 'Gathered into galaxies');
   void label;
   setTimeout(() => {
     redrawTrails();
@@ -648,6 +650,7 @@ function exitMode() {
 const WHEEL_ICONS = {
   ages: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="2.2" /><path d="M12 3.5v6.3M12 14.2v6.3M3.5 12h6.3M14.2 12h6.3" /></svg>',
   samsara: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="3" /><path d="M12 3.5v5.5M20.5 12H15M12 20.5V15M3.5 12H9" /><circle cx="12" cy="3.5" r="1.3" /><circle cx="18" cy="6" r="1" /><circle cx="6" cy="18" r="1" /></svg>',
+  sky: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M13.6 7.6a4.6 4.6 0 1 0 2.8 8.4a3.8 3.8 0 1 1 -2.8 -8.4z" /><path d="M8.2 7.2v2M7.2 8.2h2" /></svg>',
   chakras: '<svg viewBox="0 0 24 24"><path d="M12 2.5v19" /><circle cx="12" cy="4" r="1.6" /><circle cx="12" cy="7.5" r="1.4" /><circle cx="12" cy="10.5" r="1.4" /><circle cx="12" cy="13.5" r="1.4" /><circle cx="12" cy="16.5" r="1.4" /><circle cx="12" cy="19.5" r="1.6" /></svg>',
 };
 function panelWheels(body) {
@@ -655,10 +658,11 @@ function panelWheels(body) {
     ['ages', 'Wheel of the Ages', 'The yugas and cosmic time, from the life of Brahma down to this moment in Kali Yuga.'],
     ['samsara', 'Wheel of Life', 'One life through its sixteen rites and four stages, and the two roads that open at death.'],
     ['chakras', 'The Subtle Body', 'The seven lotuses along the spine, and Kundalini rising to meet Shiva.'],
+    ['sky', 'Wheel of the Sky', 'The Moon\'s 27 mansions, Dhruva and the seven rishis, and where the Moon is tonight.'],
   ];
   body.innerHTML = `
     <h3 class="panel-title">Wheels</h3>
-    <p class="panel-lede"><em>Chakra</em> means wheel. Three ways of seeing time, life and the self turn.</p>
+    <p class="panel-lede"><em>Chakra</em> means wheel. Four ways of seeing time, life, the self and the heavens turn.</p>
     <div class="wheel-list">${cards.map(([k, t, d]) => `<button class="wheel-card" data-wheel="${k}">${WHEEL_ICONS[k]}<span class="w-title">${t}</span><span class="w-sub">${d}</span></button>`).join('')}</div>`;
   body.addEventListener('click', (e) => { const w = e.target.closest('[data-wheel]'); if (w) state.wheels[w.dataset.wheel].open(); });
 }
@@ -834,7 +838,7 @@ function panelAbout(body) {
     <h3 class="panel-title">About this cosmos</h3>
     <p class="panel-lede">Sanatan Cosmos maps the living tradition of Sanatan Dharma as a sky: ${graph.N} stars and ${graph.edges.length} threads, gathered into ${graph.schema.galaxies.length} galaxies.</p>
     <h4>How to read it</h4>
-    <p>Colour shows a star's kind; size shows how many threads it holds. Threads are typed and directional, so Hanuman is a <i>devotee of</i> Rama, and Rama is an <i>avatar of</i> Vishnu. Use <b>Arrange</b> to regroup the stars by galaxy, by kind, or on the Wheel of Time.</p>
+    <p>Colour shows a star's kind; size shows how many threads it holds. Threads are typed and directional, so Hanuman is a <i>devotee of</i> Rama, and Rama is an <i>avatar of</i> Vishnu. Use <b>Arrange</b> to regroup the stars by galaxy, by kind, or in time.</p>
     <h4>Ages</h4>
     <ul class="about-eras">${graph.schema.eras.map((e) => `<li><b>${esc(e.label)}</b> ${esc(e.blurb)}</li>`).join('')}</ul>
     <p>Ages follow traditional placement. Where scholars date a text differently, its card says so.</p>

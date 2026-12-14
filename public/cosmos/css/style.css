@@ -613,3 +613,29 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 0.86em; color: va
   .ch-gloss { font-size: 21px; }
   .lens .kc-zoom .btn { padding: 0 10px; }
 }
+
+/* wheel of the sky */
+.sky-dust { fill: rgba(237, 230, 214, 0.35); stroke: none; }
+.sky-ecliptic { fill: none; stroke: rgba(217, 178, 106, 0.12); stroke-width: 60; }
+.sky-seg { fill: rgba(157, 178, 255, 0.10); stroke: none; transition: fill 0.2s; }
+.sky-seg.odd { fill: rgba(157, 178, 255, 0.05); }
+.sky-seg:hover, .sky-seg:focus-visible { fill: rgba(157, 178, 255, 0.28); }
+.sky-seg.tonight { fill: rgba(241, 213, 151, 0.18); }
+.sky-seg.on { fill: rgba(241, 213, 151, 0.42); filter: drop-shadow(0 0 10px rgba(241, 213, 151, 0.5)); }
+.sky-star { fill: #fff; stroke: none; filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9)); pointer-events: none; }
+.sky-lab { font-size: 16px; pointer-events: none; }
+.sky-moon .dark { fill: #1a1838; stroke: rgba(201, 212, 255, 0.6); stroke-width: 1; }
+.sky-moon .lit * { fill: #e8ecff; stroke: none; }
+.sky-moon { filter: drop-shadow(0 0 10px rgba(201, 212, 255, 0.7)); }
+.sky-moon .hit, .sky-hit, .sky-arundhati .hit { fill: transparent; stroke: none; }
+.sky-figure { fill: none; stroke: rgba(217, 178, 106, 0.45); stroke-width: 1.2; }
+.sky-pointer { stroke: rgba(217, 178, 106, 0.35); stroke-width: 1; stroke-dasharray: 2 5; }
+.sky-rishi { fill: #fff; stroke: none; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9)); }
+.sky-rishilab { font-family: var(--serif); font-size: 15px; font-style: italic; fill: var(--ink-2); pointer-events: none; }
+.sky-dipper:hover .sky-figure, .sky-dipper.on .sky-figure { stroke: var(--gold-2); }
+.sky-arundhati circle:first-child { fill: #fff; stroke: none; }
+.sky-arundhati.on circle:first-child { fill: var(--gold-2); filter: drop-shadow(0 0 6px var(--gold-2)); }
+.sky-pole .core { fill: #fff; stroke: none; filter: drop-shadow(0 0 10px #fff); }
+.sky-pole text { font-family: var(--serif); font-size: 20px; fill: var(--gold-2); }
+.sky-pole.on .core { fill: var(--gold-2); }
+@media (max-width: 760px) { .sky-lab { font-size: 21px; } .sky-rishilab { font-size: 19px; } }
