@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shakti · The Goddess in the Sri Yantra</title>
+  <meta name="description" content="The stories of the Goddess, from the Devi Mahatmya, the Devi Bhagavata, the Lalitopakhyana and more, set on the nine enclosures of the Sri Yantra, with the Lord who is half woman.">
+  <meta name="theme-color" content="#07050c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307050c'/%3E%3Cpath d='M32 52 12 18h40z' fill='none' stroke='%23f08fb0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M32 12 50 44H14z' fill='none' stroke='%23d9b26a' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23ff3b5c'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/shakti.css">
+</head>
+<body>
+  <header class="top" id="top">
+    <a class="home-brand" href="/" aria-label="Rahil Arora, back to the home page"><img src="/images/blackhole.svg" alt="" width="54" height="34"></a>
+    <a class="wordmark" href="#yantra"><span class="deva" lang="sa">शक्ति</span><span>Shakti</span></a>
+    <nav class="sections" aria-label="Sections">
+      <a href="#yantra">Yantra</a><a href="#outer">Outer</a><a href="#middle">Middle</a><a href="#inner">Inner</a><a href="#join">One</a><a href="#texts">Texts</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="yantra" aria-label="The Sri Yantra">
+      <div class="hero-grid">
+        <div class="star yantra" id="yantra-root"></div>
+        <div class="hero-side">
+          <div class="hero-title">
+            <p class="eyebrow">The Goddess, from the outer square to the point</p>
+            <h1><span class="deva" lang="sa">श्री चक्र</span><span>The Sri Yantra</span></h1>
+          </div>
+          <div class="star-controls" id="yantra-controls"></div>
+          <aside class="panel" id="panel" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <div id="tiers"></div>
+
+    <section class="join" id="join" aria-label="Ardhanarishvara"></section>
+
+    <section class="books" id="texts" aria-label="Her texts">
+      <div class="section-head">
+        <p class="eyebrow">Where every story comes from</p>
+        <h2>Her Texts</h2>
+        <p class="lede">The Goddess has no single scripture the way Shiva has his Purana. Her stories run through many texts, from a few chapters of the Markandeya Purana to medieval lists of holy places. Every card names its source.</p>
+      </div>
+      <div class="book-index" id="text-index"></div>
+    </section>
+
+    <footer class="foot">
+      <p id="foot-sources"></p>
+      <p><a href="/shiva/">Shiva: Na Ma Shi Va Ya</a> · <a href="/cosmos/#node=durga">The Goddess in the Sanatan Cosmos</a> · <a href="/">Home</a></p>
+    </footer>
+  </main>
+
+  <div class="sheet-scrim" id="sheet-scrim" hidden></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -7,6 +7,7 @@ import { mountTripura } from './tripura.js';
 import { mountYatra } from './yatra.js';
 import { mountRatri } from './ratri.js';
 import { mountBorn, mountMasks } from './deep.js';
+import { mountJoin } from '../../shakti/js/ardhanari.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -89,9 +90,10 @@ function showStory(id, opts = {}) {
   }
   panel.append(card(s, { panel: true }));
   const more = document.createElement('a');
-  more.className = 'panel-more'; more.href = s.tripura ? '#tripura' : s.twelve ? '#yatra' : s.ratri ? '#shivaratri' : `#${id}`;
-  more.textContent = s.tripura ? 'Line up the three cities ↓' : s.twelve ? 'Walk the twelve on the map ↓' : s.ratri ? 'When is the next Shivaratri? ↓' : 'See it in its chapter ↓';
-  more.addEventListener('click', (e) => { e.preventDefault(); go(s.tripura ? 'tripura' : s.twelve ? 'yatra' : s.ratri ? 'shivaratri' : id); });
+  const dest = s.tripura ? 'tripura' : s.twelve ? 'yatra' : s.ratri ? 'shivaratri' : id === 'ardhanari' ? 'join' : id;
+  more.className = 'panel-more'; more.href = `#${dest}`;
+  more.textContent = s.tripura ? 'Line up the three cities ↓' : s.twelve ? 'Walk the twelve on the map ↓' : s.ratri ? 'When is the next Shivaratri? ↓' : id === 'ardhanari' ? 'Join Shiva and Shakti ↓' : 'See it in its chapter ↓';
+  more.addEventListener('click', (e) => { e.preventDefault(); go(dest); });
   panel.append(more);
   wirePanel(); if (!opts.thread) openSheet();
 }
@@ -156,6 +158,11 @@ const star = mountStar($('#star-root'), {
 showHub();
 buildActs();
 buildBooks();
+mountJoin($('#join'), {
+  here: 'shiva',
+  text: `<p>Brahma's creatures would not multiply, because the female had not yet come forth from Shiva. So Shiva appeared to him half man and half woman, and then let the Goddess step out of his own body. She gave Brahma the power to create women, and agreed to be born as Daksha's daughter (Shatarudra Samhita 3).</p>
+    <p>Shiva is never without her. Drag the line to see the one become two, and the two become one again.</p>`,
+});
 $('#foot-sources').innerHTML = SOURCES.replace(' Lessons marked "a reading of the story" are interpretation; the others are stated in the text.', ' Which act each story sits under is this page\'s reading: most stories pass through several.');
 watchNav();
 if (!location.hash || location.hash === '#star') star.intro();
