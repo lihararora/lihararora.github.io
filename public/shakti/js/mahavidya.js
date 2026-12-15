@@ -23,7 +23,7 @@ export function mountMahavidyas(root, intro, go) {
   root.innerHTML = `<div class="dd-head"><p class="eyebrow">Mahabhagavata and Brihaddharma Puranas · after Kinsley</p><h3>Ten Forms, One Goddess</h3><p>${intro}</p></div>
     <div class="mv-grid"><div class="mv-stage"></div><div class="mv-side">
       <div class="st-modes" role="tablist"><button type="button" role="tab" data-mv="wheel" aria-selected="true">The ten</button><button type="button" role="tab" data-mv="dirs" aria-selected="false">As one text places them</button></div>
-      <div class="mv-detail" aria-live="polite"><p class="fine">Tap a goddess.</p></div><p class="mv-note" hidden>The Brihaddharma Purana sets nine of them around Shiva: Kali in front, Tara above, the others at the directions, with Shodashi at the northeast. Kamala is named but given no place, and Bhairavi is not in this version. A different text, the Mahabhagavata, arranges them differently.</p>
+      <div class="mv-detail" aria-live="polite"><p class="fine">Tap a goddess.</p></div><p class="mv-note" hidden>The Brihaddharma Purana sets nine of them around Shiva: Kali in front, to the south, Tara above, the others at the directions, with Shodashi at the northeast. Kamala is named but given no place, and Bhairavi is not in this version. A different text, the Mahabhagavata, arranges them differently.</p>
     </div></div>`;
   const svg = el('svg', { viewBox: '-470 -450 940 960', class: 'mv-svg', role: 'img', 'aria-label': 'The ten Mahavidyas around Sati' }, root.querySelector('.mv-stage'));
   el('circle', { r: 300, class: 'mv-orbit' }, svg);

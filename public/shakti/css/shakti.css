@@ -37,7 +37,8 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--bg); color: var(--ink); scroll-behavior: smooth; scroll-padding-top: calc(var(--top-h) + 12px); }
+[hidden] { display: none !important; }
+html { font-variant-numeric: lining-nums; background: var(--bg); color: var(--ink); scroll-behavior: smooth; scroll-padding-top: calc(var(--top-h) + 12px); }
 body { margin: 0; font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
   background: radial-gradient(1200px 800px at 80% -10%, rgba(240, 100, 150, 0.08), transparent 60%), var(--bg); }
 a { color: var(--gold-2); text-decoration: none; }
@@ -453,7 +454,7 @@ h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 27px; li
 /* the nine arcs of lights */
 .yv-ring { cursor: pointer; }
 .yv-arc { fill: none; stroke: var(--rc); stroke-width: 3; stroke-linecap: round; opacity: 0.4; transition: opacity 0.3s, stroke-width 0.3s; }
-.yv-num { font-family: var(--serif); font-size: 32px; font-weight: 500; fill: var(--rc); opacity: 0.75; transition: opacity 0.3s; }
+.yv-num { font-family: var(--serif); font-size: 46px; font-weight: 500; fill: var(--rc); opacity: 0.85; transition: opacity 0.3s; }
 .yv-ring:hover .yv-arc, .yv-ring:focus-visible .yv-arc, .yv-ring.on .yv-arc { opacity: 1; stroke-width: 5; }
 .yv-ring:hover .yv-num, .yv-ring.on .yv-num { opacity: 1; }
 .yv-hubhit { fill: transparent; }
@@ -502,8 +503,8 @@ h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 27px; li
 .lt-dot { opacity: 0.55; transition: opacity 0.3s, r 0.2s; }
 .lt-god.lit .lt-dot { opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
 .lt-god:hover .lt-dot, .lt-god.sel .lt-dot { r: 14; opacity: 1; }
-.lt-name { font-family: var(--serif); font-size: 25px; font-weight: 500; fill: var(--ink); }
-.lt-gift { font-family: var(--sans); font-size: 15px; fill: var(--ink-3); }
+.lt-name { font-family: var(--serif); font-size: 31px; font-weight: 500; fill: var(--ink); }
+.lt-gift { font-family: var(--sans); font-size: 18px; fill: var(--ink-3); }
 .lt-god.sel .lt-name { fill: var(--gold-2); }
 .lt-copy { padding: 30px 30px 28px; display: flex; flex-direction: column; justify-content: center; }
 .lt-copy .tale, .rb-copy .tale { color: var(--ink-2); margin: 12px 0 0; }
@@ -595,10 +596,11 @@ h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 27px; li
   .nv-nights { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .lt-copy, .rb-copy { padding: 22px 20px; }
   .rb-stage { min-height: 300px; }
-  .lt-name { font-size: 30px; } .lt-gift { display: none; }
-  .yv-num { font-size: 40px; }
+  .lt-name { font-size: 40px; } .lt-gift { display: none; }
+  .yv-num { font-size: 56px; }
   .pm-site:not(.on) text { display: none; }
   .tier-mark svg { width: 120px; margin-bottom: 10px; }
+  .mv-name { font-size: 30px; stroke-width: 6px; } .mv-deva { font-size: 32px; } .mv-dir { font-size: 22px; }
 }
-@media (max-width: 520px) { .nv-nights { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .nv-nights li { padding: 10px 12px; } .nv-gloss { display: none; } .nv-name { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .lt-stream, .mv-node, .sy-line { transition: none; } }

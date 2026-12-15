@@ -44,7 +44,7 @@ export function drawSriYantra(parent, r = 145) {
   const g = el('g', { class: 'sy' }, parent);
   const hl = el('g', { class: 'sy-hl' }, g);
   const rings = BANDS.map(([a, b], i) => {
-    if (i === 0) return el('path', { d: bhupura(r * 2.06, r * 0.32, r * 0.18), class: 'sy-band', 'data-ring': 1 }, hl);
+    if (i === 0) { const c = r * 1.92; return el('path', { d: bhupura(r * 2.06, r * 0.32, r * 0.18) + ` M${c} 0 A${c} ${c} 0 1 0 ${-c} 0 A${c} ${c} 0 1 0 ${c} 0 Z`, 'fill-rule': 'evenodd', class: 'sy-band', 'data-ring': 1 }, hl); }
     if (b <= 0.06) return el('circle', { r: r * 0.06, class: 'sy-band', 'data-ring': 9 }, hl);
     // an annulus: outer circle minus inner circle (even-odd)
     const ring = (rr) => `M${rr} 0 A${rr} ${rr} 0 1 0 ${-rr} 0 A${rr} ${rr} 0 1 0 ${rr} 0 Z`;

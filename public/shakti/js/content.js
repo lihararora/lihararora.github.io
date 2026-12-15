@@ -19,7 +19,7 @@ export const TEXTS = [
 
 export const STORIES = [
   // ---------------------------------------------------------------- 1. Enchanter of the three worlds
-  { id: 'peethas', ring: 1, text: 'db', title: 'Where Her Body Fell', deva: 'शक्तिपीठ', ref: 'Devi Bhagavata 7.30 and the pitha lists', url: DB(57287), peethas: true,
+  { id: 'peethas', ring: 1, text: 'pt', title: 'Where Her Body Fell', deva: 'शक्तिपीठ', ref: 'Devi Bhagavata 7.30 and the pitha lists', url: DB(57287), peethas: true,
     tale: ['When Daksha insulted Shiva, Sati left the body her father had given her, burning it in the fire of yoga. Shiva wandered the worlds carrying her body, mad with grief. To end it, Vishnu cut the body apart with his arrows.', 'Wherever a piece fell, a seat of the Goddess arose. No two lists agree. The oldest name only four great seats, with Kamarupa in Assam always among them. The famous fifty-one comes from the Pithanirnaya, which the historian D. C. Sircar dates to around 1700, and it alone gives every seat a body part, a goddess and a guardian Bhairava. The Devi Bhagavata gives 108 names of the Goddess at holy places.'],
     note: 'The older tellings of Daksha\'s sacrifice have no body to carry. In the Shiva Purana her body burns in the fire of yoga, and nothing is left. In the Kalika Purana, Brahma, Vishnu and Shani enter the body by yoga and it falls apart piece by piece. Sircar calls the carrying of the body a medieval addition to a much older story.' },
   { id: 'kaushiki', ring: 1, text: 'dm', title: 'Kaushiki and the Proposal', deva: 'कौशिकी', ref: 'Devi Mahatmya 5 (Markandeya Purana 85)', url: MP(117163),

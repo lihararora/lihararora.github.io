@@ -40,8 +40,8 @@ export function mountYantra(root, { controls, stories, texts, threads, onSelect,
     const g = el('g', { class: 'yv-ring', tabindex: 0, role: 'button', 'aria-label': `Enclosure ${rg.key}: ${rg.name}, ${rg.gloss}` }, gArcs);
     g.style.setProperty('--rc', RING_COLORS[k]);
     el('path', { d: `M${x0.toFixed(1)} ${y0.toFixed(1)} A${LR + 52} ${LR + 52} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`, class: 'yv-arc' }, g);
-    const [nx, ny] = pol(LR + 86, mid);
-    const num = el('text', { x: nx, y: ny + 9, class: 'yv-num', 'text-anchor': 'middle' }, g); num.textContent = rg.key;
+    const [nx, ny] = pol(LR + 94, mid);
+    const num = el('text', { x: nx, y: ny + 15, class: 'yv-num', 'text-anchor': 'middle' }, g); num.textContent = rg.key;
     const [lx, ly] = pol(LR - 290 + 0, mid); void lx; void ly;
     g.addEventListener('click', () => onRing(rg));
     g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRing(rg); } });
@@ -80,7 +80,7 @@ export function mountYantra(root, { controls, stories, texts, threads, onSelect,
     const list = stories.filter((s) => s.text === t.key), per = 4, cols = Math.ceil(list.length / per), mid = -90 + k * tSector, width = tSector * 0.74;
     list.forEach((s, j) => {
       const c = Math.floor(j / per), rI = j % per;
-      textPos[s.id] = pol(300 + rI * 56, cols === 1 ? mid : mid - width / 2 + (width * (c + 0.5)) / cols);
+      textPos[s.id] = pol(372 + rI * 44, cols === 1 ? mid : mid - width / 2 + (width * (c + 0.5)) / cols);
     });
   });
 

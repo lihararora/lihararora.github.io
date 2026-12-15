@@ -14,7 +14,7 @@ export function mountLight(root, data) {
         <div class="lt-detail" aria-live="polite"><p class="lt-hint">${data.hint}</p></div>
         <div class="actions"><button type="button" class="btn" data-a="gather">Gather the light</button></div>
         <div class="meta">${data.meta}</div></div></div>`;
-  const svg = el('svg', { viewBox: '-620 -440 1240 880', class: 'lt-svg', role: 'img', 'aria-label': 'The gods around the Goddess, each giving light and a gift' }, root.querySelector('.lt-stage'));
+  const svg = el('svg', { viewBox: '-750 -440 1500 880', class: 'lt-svg', role: 'img', 'aria-label': 'The gods around the Goddess, each giving light and a gift' }, root.querySelector('.lt-stage'));
   const defs = el('defs', {}, svg);
   const rg = el('radialGradient', { id: 'lt-core' }, defs);
   el('stop', { offset: 0, 'stop-color': 'rgba(255,236,190,0.9)' }, rg); el('stop', { offset: 1, 'stop-color': 'rgba(255,160,90,0)' }, rg);
