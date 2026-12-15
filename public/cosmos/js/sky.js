@@ -100,7 +100,7 @@ export class Sky extends Lens {
           <p>The two stars at the end of the bowl point to Dhruva, and through the night the seven wheel around him.</p>` },
       arundhati: { eyebrow: 'Beside Vasishtha', title: 'Arundhati', native: 'अरुन्धती', src: 'Arundhati (Wikipedia) and the Grihya Sutras it cites',
         body: () => `<p>The faint star beside Mizar, called Alcor, is Arundhati, the faithful wife of ${L('vasishtha', 'Vasishtha')}, who never leaves his side.</p><p>At a traditional wedding the couple are shown Arundhati as a model of constancy.</p>` },
-      moon: { eyebrow: 'Tonight', title: `The Moon is in ${here.name}`, native: here.native, src: 'calculated in your browser from the main terms of Meeus's lunar theory, with the Lahiri ayanamsha',
+      moon: { eyebrow: 'Tonight', title: `The Moon is in ${here.name}`, native: here.native, src: 'calculated in your browser from the main terms of the Meeus lunar theory, with the Lahiri ayanamsha',
         body: () => `<p>By an approximate calculation the Moon tonight is in ${esc(here.name)} (${esc(here.stars)}), and it is ${esc(phase)}.</p>
           <p>Panchangas, the traditional almanacs, follow the Moon through the nakshatras to set the dates of festivals and rites. This calculation can be off near the edge of a mansion, so treat it as a guide.</p>` },
     };
