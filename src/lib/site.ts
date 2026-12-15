@@ -10,12 +10,20 @@ export const SITE = {
   email: 'contact@rahilarora.com',
 };
 
-export const NAV = [
+type NavLink = { label: string; href: string; note?: string };
+type NavItem = NavLink | { label: string; children: NavLink[] };
+
+/** The spiritual pages, grouped under one menu item. */
+export const DHARMA: NavLink[] = [
+  { label: 'Sanatan Cosmos', href: '/cosmos/', note: 'The whole tradition as one sky' },
+  { label: 'Shiva', href: '/shiva/', note: 'The Shiva Purana in five syllables' },
+  { label: 'Shakti', href: '/shakti/', note: 'The Goddess in the Sri Yantra' },
+];
+
+export const NAV: NavItem[] = [
   { label: 'Writing', href: '/blog' },
   { label: 'Security', href: '/security-resources' },
-  { label: 'Sanatan Cosmos', href: '/cosmos/' },
-  { label: 'Shiva', href: '/shiva/' },
-  { label: 'Shakti', href: '/shakti/' },
+  { label: 'Dharma', children: DHARMA },
   { label: 'Quotes', href: '/quotes' },
   { label: 'About', href: '/about' },
 ];

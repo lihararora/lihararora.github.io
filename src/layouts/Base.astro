@@ -50,7 +50,16 @@ const current = active ?? '';
       <a class="brand" href="/" aria-label={`${SITE.title}, home`}><BrandMark /></a>
       <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
       <nav class="nav" id="site-nav" aria-label="Main">
-        {NAV.map((n) => <a href={n.href} {...linkAttrs(n.href)} aria-current={current === n.label ? 'page' : undefined}>{n.label}</a>)}
+        {NAV.map((n) => 'children' in n ? (
+          <div class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls={`nav-${n.label.toLowerCase()}`}>{n.label}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg></button>
+            <div class="nav-menu" id={`nav-${n.label.toLowerCase()}`}>
+              {n.children.map((c) => <a href={c.href} {...linkAttrs(c.href)}><span>{c.label}</span>{c.note && <small>{c.note}</small>}</a>)}
+            </div>
+          </div>
+        ) : (
+          <a href={n.href} {...linkAttrs(n.href)} aria-current={current === n.label ? 'page' : undefined}>{n.label}</a>
+        ))}
       </nav>
     </header>
 

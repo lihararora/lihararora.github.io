@@ -4,7 +4,7 @@ import { NAV } from '../lib/site';
 
 // Used by the markdown pages in src/pages (about, security resources, privacy).
 const { frontmatter } = Astro.props;
-const active = NAV.find((n) => n.label === frontmatter.title || n.href === Astro.url.pathname)?.label ?? ('');
+const active = NAV.find((n) => n.label === frontmatter.title || ('href' in n && n.href === Astro.url.pathname))?.label ?? ('');
 ---
 <Base title={frontmatter.title} description={frontmatter.description} image={frontmatter.portrait} active={active}>
   <article class="article">

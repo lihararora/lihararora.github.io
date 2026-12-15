@@ -106,6 +106,16 @@
   toggle?.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 
+  // ------------------------------------------------------------ dropdown menus (Dharma)
+  const groups = document.querySelectorAll('.nav-group');
+  const closeGroups = (except) => groups.forEach((g) => { if (g !== except) { g.classList.remove('open'); g.querySelector('.nav-group-btn')?.setAttribute('aria-expanded', 'false'); } });
+  groups.forEach((g) => {
+    const btn = g.querySelector('.nav-group-btn');
+    btn?.addEventListener('click', () => { const open = !g.classList.contains('open'); closeGroups(g); g.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); });
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.nav-group')) closeGroups(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGroups(); });
+
   // ------------------------------------------------------------ topic filters
   const filters = document.querySelectorAll('.filter');
   const rows = document.querySelectorAll('.post-row');
