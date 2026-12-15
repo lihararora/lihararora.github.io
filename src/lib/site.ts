@@ -14,6 +14,7 @@ export const NAV = [
   { label: 'Writing', href: '/blog' },
   { label: 'Security', href: '/security-resources' },
   { label: 'Sanatan Cosmos', href: '/cosmos/' },
+  { label: 'Shiva', href: '/shiva/' },
   { label: 'Quotes', href: '/quotes' },
   { label: 'About', href: '/about' },
 ];
@@ -30,6 +31,7 @@ export const PROJECTS = [
   { label: 'Vuln Management', href: 'https://vuln.management' },
   { label: 'Vegan Place', href: 'https://www.vegan.place/' },
   { label: 'Sanatan Cosmos', href: '/cosmos/' },
+  { label: 'Shiva', href: '/shiva/' },
 ];
 
 export const TOPICS = {

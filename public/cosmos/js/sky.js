@@ -53,16 +53,22 @@ const DIPPER = [
   ['marichi', 'Marichi', 'Alkaid', -226, -183, -1],
 ];
 
-// ---------------------------------------------------------------- tonight's Moon (low-precision, about half a degree)
+// ---------------------------------------------------------------- tonight's Moon (main Meeus terms, about a tenth of a degree)
+// Main periodic terms of the Moon's longitude (Meeus, Astronomical Algorithms, table 47.A): [D, M, M', F, 1e-6 degrees].
+const MOON_TERMS = [
+  [0, 0, 1, 0, 6288774], [2, 0, -1, 0, 1274027], [2, 0, 0, 0, 658314], [0, 0, 2, 0, 213618], [0, 1, 0, 0, -185116],
+  [0, 0, 0, 2, -114332], [2, 0, -2, 0, 58793], [2, -1, -1, 0, 57066], [2, 0, 1, 0, 53322], [2, -1, 0, 0, 45758],
+  [0, 1, -1, 0, -40923], [1, 0, 0, 0, -34720], [0, 1, 1, 0, -30383], [2, 0, 0, -2, 15327], [0, 0, 1, 2, -12528],
+  [0, 0, 1, -2, 10980], [4, 0, -1, 0, 10675], [0, 0, 3, 0, 10034], [4, 0, -2, 0, 8548], [2, 1, -1, 0, -7888],
+  [2, 1, 0, 0, -6766], [1, 0, -1, 0, -5163], [1, 1, 0, 0, 4987], [2, -1, 1, 0, 4036], [2, 0, 2, 0, 3994],
+];
 function moonTonight(date = new Date()) {
   const d = date.getTime() / 86400000 - 10957.5; // days since J2000.0
-  const r = (x) => D(((x % 360) + 360) % 360);
-  const L = 218.316 + 13.176396 * d, M = 134.963 + 13.064993 * d, F = 93.272 + 13.22935 * d;
-  const E = 297.850 + 12.190749 * d, Ms = 357.529 + 0.98560028 * d;
-  const moon = L + 6.289 * Math.sin(r(M)) - 1.274 * Math.sin(r(2 * E - M)) + 0.658 * Math.sin(r(2 * E)) - 0.186 * Math.sin(r(Ms))
-    - 0.059 * Math.sin(r(2 * E - 2 * M)) - 0.057 * Math.sin(r(2 * E - M - Ms)) + 0.053 * Math.sin(r(2 * E + M)) + 0.046 * Math.sin(r(2 * E - Ms)) + 0.041 * Math.sin(r(M - Ms));
-  void F;
-  const g = 357.528 + 0.9856003 * d, sun = 280.46 + 0.9856474 * d + 1.915 * Math.sin(r(g)) + 0.02 * Math.sin(r(2 * g));
+  const Lm = 218.3164477 + 13.17639648 * d, De = 297.8501921 + 12.19074912 * d, Ms = 357.5291092 + 0.98560028 * d;
+  const Mm = 134.9633964 + 13.06499295 * d, F = 93.272095 + 13.22935024 * d;
+  let moon = Lm;
+  for (const [a, b, c, e, k] of MOON_TERMS) moon += (k / 1e6) * Math.sin(D(a * De + b * Ms + c * Mm + e * F));
+  const sun = 280.46646 + 0.98564736 * d + 1.914602 * Math.sin(D(Ms)) + 0.019993 * Math.sin(D(2 * Ms));
   const years = d / 365.25, ayanamsha = 23.853 + (50.29 / 3600) * years; // Lahiri, approximately
   const sidereal = (((moon - ayanamsha) % 360) + 360) % 360;
   const elong = (((moon - sun) % 360) + 360) % 360;
@@ -94,7 +100,7 @@ export class Sky extends Lens {
           <p>The two stars at the end of the bowl point to Dhruva, and through the night the seven wheel around him.</p>` },
       arundhati: { eyebrow: 'Beside Vasishtha', title: 'Arundhati', native: 'अरुन्धती', src: 'Arundhati (Wikipedia) and the Grihya Sutras it cites',
         body: () => `<p>The faint star beside Mizar, called Alcor, is Arundhati, the faithful wife of ${L('vasishtha', 'Vasishtha')}, who never leaves his side.</p><p>At a traditional wedding the couple are shown Arundhati as a model of constancy.</p>` },
-      moon: { eyebrow: 'Tonight', title: `The Moon is in ${here.name}`, native: here.native, src: 'calculated in your browser from the standard low-precision lunar formulas, with the Lahiri ayanamsha',
+      moon: { eyebrow: 'Tonight', title: `The Moon is in ${here.name}`, native: here.native, src: 'calculated in your browser from the main terms of Meeus's lunar theory, with the Lahiri ayanamsha',
         body: () => `<p>By an approximate calculation the Moon tonight is in ${esc(here.name)} (${esc(here.stars)}), and it is ${esc(phase)}.</p>
           <p>Panchangas, the traditional almanacs, follow the Moon through the nakshatras to set the dates of festivals and rites. This calculation can be off near the edge of a mansion, so treat it as a guide.</p>` },
     };
