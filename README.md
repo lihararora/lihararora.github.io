@@ -4,6 +4,8 @@ Personal site of Rahil Arora: security, fitness and mindfulness. Built with [Ast
 
 ## Develop
 
+Use Node.js 24 and npm. The repository includes the pages, assets and generated Cosmos data needed to build the site on its own.
+
 ```sh
 npm ci
 npm run dev       # http://localhost:4321
@@ -54,7 +56,9 @@ Push to `master` and the site deploys in about a minute.
 
 ## Updating Dharma projects
 
-Run the relevant sync command from this repository. The scripts copy shared assets and modules while preserving this site's Astro pages, styles and customized JavaScript. Review upstream changes to those files separately. Check the diff and run `npm run build` before pushing.
+Edit the published guides in this repository. No sibling projects are required for local development or GitHub Pages.
+
+The following commands are optional imports from separate source checkouts. To regenerate the Cosmos data from its original inputs, you need the Sanatan Cosmos source project and its build tool. The sync commands accept an explicit path if the checkout is elsewhere. The scripts copy shared assets and modules while preserving this site's Astro pages, styles and customized JavaScript. Review upstream changes to those files separately. Check the diff and run `npm run build` before pushing.
 
 ```sh
 (cd ../sanatan-cosmos && node tools/build.mjs)

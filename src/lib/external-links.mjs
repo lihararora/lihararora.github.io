@@ -1,4 +1,4 @@
-// Rehype plugin (no dependencies): links to other sites open in a new tab.
+// Keep links to this site in the same tab, including absolute URLs.
 const OWN_HOSTS = new Set(['rahilarora.com', 'www.rahilarora.com']);
 
 export function isExternal(href) {
@@ -7,12 +7,15 @@ export function isExternal(href) {
 }
 
 export default function externalLinks() {
-  const walk = (node) => {
-    if (node.type === 'element' && node.tagName === 'a' && isExternal(node.properties?.href)) {
-      node.properties.target = '_blank';
-      node.properties.rel = ['noopener', 'noreferrer'];
-    }
-    node.children?.forEach(walk);
+  return {
+    name: 'external-links',
+    element: {
+      filter: ['a'],
+      visit(node, ctx) {
+        if (!isExternal(node.properties?.href)) return;
+        ctx.setProperty(node, 'target', '_blank');
+        ctx.setProperty(node, 'rel', 'noopener noreferrer');
+      },
+    },
   };
-  return (tree) => walk(tree);
 }

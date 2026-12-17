@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
 import externalLinks from './src/lib/external-links.mjs';
 
@@ -10,6 +11,6 @@ export default defineConfig({
   integrations: [sitemap()],
   markdown: {
     shikiConfig: { theme: 'github-dark-dimmed' },
-    rehypePlugins: [externalLinks], // links to other sites open in a new tab
+    processor: satteri({ hastPlugins: [externalLinks] }),
   },
 });
