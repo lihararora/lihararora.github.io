@@ -9,15 +9,15 @@ Back when I was pursuing my Master's, I gave a small presentation on how SSL/TLS
 
 <!--more-->
 
-<iframe src='https://onedrive.live.com/embed?cid=72FFAD7E5DF51FC1&resid=72FFAD7E5DF51FC1%211340&authkey=AFCvBo0Cnlt8c-M&em=2&wdAr=1.3333333333333333&wdEaa=1' width='722px' height='565px' frameborder='0' style="display:block; margin:auto">This is an embedded <a target='_blank' href='http://office.com'>Microsoft Office</a> presentation, powered by <a target='_blank' href='http://office.com/webapps'>Office Online</a>.</iframe>
+<iframe loading="lazy" title="SSL and TLS history" src='https://onedrive.live.com/embed?cid=72FFAD7E5DF51FC1&resid=72FFAD7E5DF51FC1%211340&authkey=AFCvBo0Cnlt8c-M&em=2&wdAr=1.3333333333333333&wdEaa=1' width='722px' height='565px' frameborder='0' style="display:block; margin:auto">This is an embedded <a target='_blank' href='http://office.com'>Microsoft Office</a> presentation, powered by <a target='_blank' href='http://office.com/webapps'>Office Online</a>.</iframe>
 
 <br />
 *NOTE*: The attacks mentioned in the presentation are protocol specific and not implementation specific.
 
-I also gave a separate presentation on this famous paper: [The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software](https://www.cs.utexas.edu/~shmat/shmat_ccs12.pdf). This paper talks about some SSL/TLS implementation specific issues, which the authors found by analysing some critical libraries and applications. Here is the presentation:
+I also gave a separate presentation on this famous paper: [The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software](https://crypto.stanford.edu/~dabo/pubs/abstracts/ssl-client-bugs.html). This paper talks about some SSL/TLS implementation specific issues, which the authors found by analysing some critical libraries and applications. Here is the presentation:
 <br />
 
-<iframe src='https://onedrive.live.com/embed?cid=72FFAD7E5DF51FC1&resid=72FFAD7E5DF51FC1%211342&authkey=AD-H7XZvY1044fg&em=2&wdAr=1.3333333333333333' width='722px' height='565px' frameborder='0' style="display:block; margin:auto">This is an embedded <a target='_blank' href='http://office.com'>Microsoft Office</a> presentation, powered by <a target='_blank' href='http://office.com/webapps'>Office Online</a>.</iframe>
+<iframe loading="lazy" title="Certificate validation in applications" src='https://onedrive.live.com/embed?cid=72FFAD7E5DF51FC1&resid=72FFAD7E5DF51FC1%211342&authkey=AD-H7XZvY1044fg&em=2&wdAr=1.3333333333333333' width='722px' height='565px' frameborder='0' style="display:block; margin:auto">This is an embedded <a target='_blank' href='http://office.com'>Microsoft Office</a> presentation, powered by <a target='_blank' href='http://office.com/webapps'>Office Online</a>.</iframe>
 
 <br />
 <br />

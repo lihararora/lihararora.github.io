@@ -1,6 +1,2 @@
----
-// The site's mark: a small black hole.
-interface Props { size?: number }
-const { size = 34 } = Astro.props; // height; the mark is 8:5
----
-<img class="brand-mark" src="/images/blackhole.svg" width={Math.round(size * 1.6)} height={size} alt="" aria-hidden="true" />
+<img src="/favicon.svg" width="42" height="42" alt=""/>
+<slot />

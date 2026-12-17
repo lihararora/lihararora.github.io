@@ -1,3 +1,4 @@
+import { illuminate } from '../../dharma/illumination.js';
 // The five-fold star: Na Ma Shi Va Ya. Every story is a light near the act where its turning point lies.
 // Three views of the same lights: the five acts, the seven books, and a life thread drawn across the star.
 import { drawShiva } from './figure.js';
@@ -31,7 +32,7 @@ export function mountStar(root, { controls, acts, books, stories, threads, onSel
     <div class="st-caption" aria-live="polite"></div>`;
   root.innerHTML = '<div class="st-stage"><div class="st-tip" hidden></div></div>';
   const stage = root.querySelector('.st-stage'), tip = root.querySelector('.st-tip'), caption = controls.querySelector('.st-caption');
-  const svg = el('svg', { viewBox: '-720 -1130 1440 1680', role: 'img', 'aria-label': 'A five-pointed star: Na, Ma, Shi, Va, Ya, with every story of the Shiva Purana as a light' });
+  const svg = el('svg', { viewBox: '-720 -1130 1440 1680', role: 'group', 'aria-label': 'A five-pointed star: Na, Ma, Shi, Va, Ya, with every story of the Shiva Purana as a light' });
   stage.prepend(svg);
   const defs = el('defs', {}, svg);
   const glow = el('filter', { id: 'stglow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
@@ -39,6 +40,7 @@ export function mountStar(root, { controls, acts, books, stories, threads, onSel
   const fm = el('feMerge', {}, glow); el('feMergeNode', { in: 'b' }, fm); el('feMergeNode', { in: 'SourceGraphic' }, fm);
 
   drawShiva(svg); // the eternal Shiva, seated behind the star, the star at his heart
+  illuminate(svg, false);
   const pts = acts.map((a, i) => pol(R, -90 + 72 * i));
   const gRings = el('g', { class: 'st-rings' }, svg);
   el('circle', { r: R, class: 'st-ring' }, gRings);
@@ -55,7 +57,7 @@ export function mountStar(root, { controls, acts, books, stories, threads, onSel
     const [x0, y0] = pol(495, a0), [x1, y1] = pol(495, a1);
     el('path', { class: 'st-arc', d: `M${x0} ${y0} A495 495 0 0 1 ${x1} ${y1}`, stroke: b.color }, gBooks);
     const [lx, ly] = pol(528, -90 + k * sector);
-    const t = el('text', { x: lx, y: ly, class: 'st-booklabel', fill: b.color, 'text-anchor': Math.abs(lx) < 40 ? 'middle' : lx > 0 ? 'start' : 'end' }, gBooks);
+    const t = el('text', { x: lx, y: ly, class: 'st-booklabel', 'data-source': b.key, fill: b.color, 'text-anchor': Math.abs(lx) < 40 ? 'middle' : lx > 0 ? 'start' : 'end' }, gBooks);
     t.textContent = b.short;
   });
 
@@ -138,11 +140,10 @@ export function mountStar(root, { controls, acts, books, stories, threads, onSel
     tip.style.left = `${r.left + r.width / 2 - sr.left}px`; tip.style.top = `${r.top - sr.top - 10}px`;
   }
 
-  let mode = 'acts', cur = null;
+  let mode = 'acts';
   function select(id, user) {
-    cur = id;
     for (const [k, g] of dots) g.classList.toggle('sel', k === id);
-    if (user && mode === 'thread') { const i = thread.ids.indexOf(id); if (i >= 0) { step = i; drawThread(); return; } }
+    if (user && mode === 'thread') { stop(); const i = thread.ids.indexOf(id); if (i >= 0) { step = i; drawThread(); return; } }
     onSelect(id);
   }
   function highlightAct(key) {
@@ -151,23 +152,21 @@ export function mountStar(root, { controls, acts, books, stories, threads, onSel
   }
 
   // ---------------------------------------------------------------- modes
-  const modeBtns = [...controls.querySelectorAll('[data-mode]')];
   const threadBox = controls.querySelector('.st-thread');
   function setMode(m) {
     endIntro();
     mode = m; stop();
-    modeBtns.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
+    tip.hidden = true;
     root.dataset.mode = m;
     threadBox.hidden = m !== 'thread';
     gThread.innerHTML = '';
-    for (const g of dots.values()) g.classList.remove('dim', 'onthread', 'cur', 'past');
+    for (const g of dots.values()) g.classList.remove('sel', 'dim', 'onthread', 'cur', 'past');
     highlightAct(null);
-    if (m === 'books') { place(bookPos); caption.textContent = 'The same stories, gathered by the book they come from. All seven books are here.'; }
+    if (m === 'books') { place(bookPos); caption.textContent = 'Choose a book or select a light to read its story.'; }
     else place(actPos);
-    if (m === 'acts') caption.textContent = 'Tap a syllable to open its act, or a light to read its story.';
+    if (m === 'acts') caption.textContent = 'Choose an act or select a light on the star.';
     if (m === 'thread') { step = 0; drawThread(); }
   }
-  modeBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
 
   // ---------------------------------------------------------------- the life thread
   let thread = threads[0], step = 0, timer = null;
@@ -195,6 +194,8 @@ export function mountStar(root, { controls, acts, books, stories, threads, onSel
     for (const [id, g] of dots) if (ids.indexOf(id) < 0) g.classList.add('dim');
     caption.innerHTML = `<span class="st-capact" style="color:${a.color}">${a.syl} ${a.name} · ${a.act}</span> ${s.title}`;
     count.textContent = `${step + 1} of ${ids.length}`;
+    controls.querySelector('[data-step="-1"]').disabled = step === 0;
+    controls.querySelector('[data-step="1"]').disabled = step === ids.length - 1;
     for (const [k, g] of dots) g.classList.toggle('sel', k === s.id);
     onSelect(s.id, { thread: true });
   }
@@ -219,7 +220,7 @@ export function mountStar(root, { controls, acts, books, stories, threads, onSel
     nodes.forEach((n) => n.classList.remove('dark'));
   }
   function intro() {
-    if (reduced) { caption.textContent = 'Tap a syllable to open its act, or a light to read its story.'; return; }
+    if (reduced) { caption.textContent = 'Choose an act or select a light on the star.'; return; }
     root.classList.add('intro');
     nodes.forEach((n) => n.classList.add('dark'));
     starPath.style.strokeDashoffset = 1;
@@ -232,5 +233,5 @@ export function mountStar(root, { controls, acts, books, stories, threads, onSel
   }
   svg.addEventListener('pointerdown', () => { if (root.classList.contains('intro')) endIntro(); }, { capture: true });
 
-  return { select, highlightAct, setMode, intro, get mode() { return mode; } };
+  return { select, stop, highlightAct, setMode, intro, get mode() { return mode; } };
 }

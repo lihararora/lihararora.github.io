@@ -27,7 +27,11 @@ const description = post.data.description ?? excerpt(post, 40);
       <h1>{post.data.title}</h1>
     </header>
     {post.data.image && <figure class="article-hero"><img src={post.data.image} alt="" /></figure>}
-    <div class="prose"><Content /></div>
+    <div class="prose">
+      {post.id === 'sop' && <aside class="update"><strong>December 2026 update.</strong> This 2015 essay now clarifies preflight, resource types and credentialed requests. JSONP appears here as historical context. See the <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS">current CORS guide</a>.</aside>}
+      {post.id === 'ssl' && <aside class="update"><strong>Historical slides from 2015.</strong> The IETF has prohibited <a href="https://www.rfc-editor.org/rfc/rfc7568">SSL 3.0</a> and deprecated <a href="https://www.rfc-editor.org/rfc/rfc8996.html">TLS 1.0 and 1.1</a>. These slides predate <a href="https://www.rfc-editor.org/rfc/rfc8446">TLS 1.3</a>.</aside>}
+      <Content />
+    </div>
     <nav class="pager" aria-label="More writing">
       {older ? <a href={`/blog/${older.id}`}><small>← Older</small>{older.data.title}</a> : <span></span>}
       {newer ? <a class="next" href={`/blog/${newer.id}`}><small>Newer →</small>{newer.data.title}</a> : <span></span>}

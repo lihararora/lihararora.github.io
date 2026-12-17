@@ -1,0 +1,85 @@
+---
+import { SITE, NAV, DHARMA, linkAttrs } from '../lib/site';
+import BrandMark from './BrandMark.astro';
+interface Props { current: string }
+const { current } = Astro.props;
+const project = DHARMA.some(page => page.href === current);
+---
+<header class:list={["site-header", { "project-header": project }]}>
+  <a class="brand" href="/" aria-label={`${SITE.title}, home`}><BrandMark /></a>
+  <slot />
+  <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+  <nav class="nav" id="site-nav" aria-label="Main">
+    {NAV.map((n) => 'children' in n ? (
+      <div class="nav-group">
+        <button type="button" class="nav-group-btn" data-current={project || undefined} aria-expanded="false" aria-controls="nav-dharma">{n.label}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg></button>
+        <div class="nav-menu" id="nav-dharma">
+          {n.children.map((c) => <a href={c.href} aria-current={current === c.href ? "page" : undefined} {...linkAttrs(c.href)}><span>{c.label}</span>{c.note && <small>{c.note}</small>}</a>)}
+        </div>
+      </div>
+    ) : (
+      <a href={n.href} {...linkAttrs(n.href)} aria-current={current === n.label ? 'page' : undefined}>{n.label}</a>
+    ))}
+  </nav>
+</header>
+<script>
+  import '../scripts/navigation.js';
+</script>
+<style>
+  :global(:root) { --site-height:calc(64px + env(safe-area-inset-top,0px)) }
+  .site-header, .nav, .nav-group-btn { display:flex; align-items:center }
+  .site-header {
+    position:relative; z-index:5; justify-content:space-between;
+    height:var(--bar); width:var(--wrap); margin-inline:auto;
+    color:var(--ink); font:500 15px/1.6 var(--sans);
+  }
+  .project-header {
+    --bar:var(--site-height);
+    position:fixed; inset:0 0 auto; width:100%; z-index:32;
+    padding:env(safe-area-inset-top,0px) var(--project-gutter,5%) 0;
+    background:var(--bg); border-bottom:1px solid var(--line);
+  }
+  .brand { display:flex }
+  .brand :global(img) { width:42px; height:auto }
+  .project-header .brand :global(img) { width:35px }
+  .nav { gap:clamp(20px,2.6vw,40px); color:#e8ebee }
+  .nav a { text-decoration:none; color:inherit; transition:color .18s }
+  .nav a:hover, .nav a[aria-current], .nav-group-btn:hover, .nav-group-btn[data-current], .nav-group.open .nav-group-btn { color:var(--gold) }
+  .nav-group { position:relative }
+  .nav-group-btn { gap:8px; min-height:44px }
+  .nav-group-btn svg { width:10px; height:6px; fill:none; stroke:currentColor; stroke-width:1.4; transition:transform .2s }
+  .nav-group.open .nav-group-btn svg { transform:rotate(180deg) }
+  .nav-menu, .nav-toggle { display:none }
+  .nav-menu {
+    padding:8px; position:absolute; left:50%; transform:translateX(-50%); top:100%;
+    background:var(--panel,#0e1a26); border:1px solid var(--line); border-radius:14px;
+    width:285px; box-shadow:0 16px 35px #040910a6;
+  }
+  .nav-group.open .nav-menu { display:grid }
+  .nav-menu a { padding:12px 14px; border-radius:7px }
+  .nav-menu a:hover, .nav-menu a[aria-current] { background:#ffffff08 }
+  .nav-menu small { display:block; color:var(--ink-3); font-size:12px; font-weight:400 }
+  @media(max-width:1160px) {
+    .nav { gap:21px; font-size:14px }
+  }
+  @media(max-width:900px) {
+    :global(:root) { --site-height:calc(56px + env(safe-area-inset-top,0px)) }
+    .nav-toggle { display:grid; width:44px; height:44px; place-content:center; gap:6px; margin-right:-10px }
+    .nav-toggle span { width:24px; height:2px; background:var(--ink); transition:transform .2s }
+    .nav-toggle[aria-expanded='true'] span:first-child { transform:translateY(4px) rotate(45deg) }
+    .nav-toggle[aria-expanded='true'] span:last-child { transform:translateY(-4px) rotate(-45deg) }
+    .nav {
+      display:none; position:absolute; top:100%; right:0; background:var(--panel,#0e1a26);
+      border:1px solid var(--line); padding:12px 20px; border-radius:16px; box-shadow:0 24px 60px #0009;
+      width:min(100%,380px); font-size:16px; max-height:calc(100dvh - var(--bar) - 16px); overflow-y:auto; overscroll-behavior:contain;
+    }
+    .project-header .nav { right:12px; width:min(calc(100% - 24px),380px) }
+    .project-header .brand :global(img) { width:32px }
+    .nav.open { display:block }
+    .nav > a, .nav-group-btn { display:flex; align-items:center; min-height:48px; width:100%; justify-content:space-between }
+    .nav-menu { position:static; transform:none; box-shadow:none; border:none; width:100%; padding:0; background:#ffffff04 }
+  }
+  @media(max-width:760px) {
+    .brand :global(img) { width:36px }
+  }
+</style>

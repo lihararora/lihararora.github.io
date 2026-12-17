@@ -1,3 +1,4 @@
+import { guide } from '../../dharma/guide.js';
 // Shiva: Na Ma Shi Va Ya. The star at the top, then one chapter per syllable, then the seven books.
 import { STORIES, ACTS, BOOKS, byId, actOf, bookOfKey } from './stories.js';
 import { THREADS, BORN, BORN_OF_PARVATI, MASKS } from './acts.js';
@@ -11,7 +12,6 @@ import { mountJoin } from '../../shakti/js/ardhanari.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const small = () => innerWidth <= 860;
 
 // ------------------------------------------------------------------ a story card
 function card(s, { panel } = {}) {
@@ -35,23 +35,19 @@ function card(s, { panel } = {}) {
 }
 
 function go(id) {
-  closeSheet();
+  reader.leavePanel();
   const target = document.getElementById(id) || (byId[id]?.tripura && $('#tripura'));
   if (!target) return;
   target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
   target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
 }
 
-// ------------------------------------------------------------------ the side panel (a bottom sheet on phones)
-const panel = $('#panel'), scrim = $('#sheet-scrim');
-function openSheet() { if (!small()) return; panel.classList.add('open'); scrim.hidden = false; }
-function closeSheet() { panel.classList.remove('open'); scrim.hidden = true; }
-scrim.addEventListener('click', closeSheet);
-const closeBtn = '<button type="button" class="panel-close" aria-label="Close">×</button>';
-function wirePanel() { panel.querySelector('.panel-close')?.addEventListener('click', closeSheet); }
+// The shared guide manages the tabs, selection, back links and mobile sheet.
+const panel = $('#panel-content');
 
 function showHub() {
-  panel.innerHTML = `${closeBtn}<div class="panel-hub">
+  panel.innerHTML = `<div class="panel-hub">
+    <button class="replay btn quiet" type="button">▷ Play introduction</button>
     <p class="eyebrow">How to read the star</p>
     <h2>Five syllables, five acts</h2>
     <p>Shiva's mantra has five syllables: <span class="deva">न म शि वा य</span>, Na Ma Shi Va Ya. The Purana says Shiva does five things: he creates, preserves, dissolves, conceals, and gives grace.</p>
@@ -63,31 +59,19 @@ function showHub() {
     </ul>
     <p class="fine">The Purana pairs the five acts with the five elements (Vidyeshvara Samhita 10) and the five faces with the same elements (Shatarudra 1). Pairing each syllable with an element is the tradition that joins them.</p>
   </div>`;
-  wirePanel();
 }
 
 function showAct(a) {
-  star.highlightAct(a.key);
   const list = STORIES.filter((s) => s.act === a.key);
-  panel.innerHTML = `${closeBtn}<div class="panel-act" style="--c:${a.color}">
+  panel.innerHTML = `<div class="panel-act" style="--c:${a.color}">
     <div class="pa-top"><span class="pa-syl deva">${a.syl}</span><div><p class="eyebrow">${a.name} · ${a.el} · ${a.face}</p><h2>${a.act}</h2></div></div>
     <p>${a.about}</p>
     <ol class="pa-list">${list.map((s) => `<li><button type="button" data-id="${s.id}"><i style="background:${bookOfKey[s.book].color}"></i>${s.title}<span>${bookOfKey[s.book].short}</span></button></li>`).join('')}</ol>
     <a class="btn quiet" href="#${a.key}">Read the ${a.act} chapter ↓</a></div>`;
-  panel.querySelectorAll('[data-id]').forEach((b) => b.addEventListener('click', () => { star.select(b.dataset.id); }));
-  wirePanel(); openSheet();
 }
 
-function showStory(id, opts = {}) {
-  const s = byId[id]; if (!s) return;
-  const a = actOf[s.act];
-  panel.innerHTML = closeBtn;
-  if (!opts.thread) {
-    const back = document.createElement('button');
-    back.type = 'button'; back.className = 'panel-back'; back.innerHTML = `‹ ${a.syl} ${a.act}`;
-    back.addEventListener('click', () => showAct(a));
-    panel.append(back);
-  }
+function showStory(s) {
+  const { id } = s;
   panel.append(card(s, { panel: true }));
   const more = document.createElement('a');
   const dest = s.tripura ? 'tripura' : s.twelve ? 'yatra' : s.ratri ? 'shivaratri' : id === 'ardhanari' ? 'join' : id;
@@ -95,7 +79,6 @@ function showStory(id, opts = {}) {
   more.textContent = s.tripura ? 'Line up the three cities ↓' : s.twelve ? 'Walk the twelve on the map ↓' : s.ratri ? 'When is the next Shivaratri? ↓' : id === 'ardhanari' ? 'Join Shiva and Shakti ↓' : 'See it in its chapter ↓';
   more.addEventListener('click', (e) => { e.preventDefault(); go(dest); });
   panel.append(more);
-  wirePanel(); if (!opts.thread) openSheet();
 }
 
 // ------------------------------------------------------------------ the act chapters
@@ -153,9 +136,12 @@ function watchNav() {
 const star = mountStar($('#star-root'), {
   controls: $('#star-controls'),
   acts: ACTS, books: BOOKS, stories: STORIES, threads: THREADS,
-  onSelect: (id, opts) => showStory(id, opts), onAct: showAct, onHub: () => { star.highlightAct(null); showHub(); openSheet(); },
+  onSelect: (id, opts) => reader.story(id, opts),
+  onAct: group => reader.group(group),
+  onHub: () => reader.about(),
 });
-showHub();
+$('.summary').textContent = `Five syllables of Shiva’s mantra, five acts of the divine. Explore ${STORIES.length} stories from the seven books of the Shiva Purana.`;
+const reader = guide({drawing: star, groups: ACTS, sources: BOOKS, showGroup: showAct, stories: STORIES, showHub, showStory});
 buildActs();
 buildBooks();
 mountJoin($('#join'), {
@@ -165,5 +151,4 @@ mountJoin($('#join'), {
 });
 $('#foot-sources').innerHTML = SOURCES.replace(' Lessons marked "a reading of the story" are interpretation; the others are stated in the text.', ' Which act each story sits under is this page\'s reading: most stories pass through several.');
 watchNav();
-if (!location.hash || location.hash === '#star') star.intro();
-else requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());

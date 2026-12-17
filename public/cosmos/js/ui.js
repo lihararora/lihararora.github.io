@@ -102,13 +102,13 @@ export class Sheet {
     };
     const move = (e) => {
       if (!dragging) return;
-      const h = Math.max(80, Math.min(window.innerHeight * 0.94, startH + (startY - e.clientY)));
+      const h = Math.max(80, Math.min(el.parentElement.clientHeight * 0.94, startH + (startY - e.clientY)));
       el.style.height = h + 'px';
     };
     const up = (e) => {
       if (!dragging) return;
       dragging = false; el.classList.remove('dragging');
-      const h = el.getBoundingClientRect().height, H = window.innerHeight;
+      const h = el.getBoundingClientRect().height, H = el.parentElement.clientHeight;
       const moved = Math.abs(e.clientY - startY) > 6;
       if (!moved) { this.set(this.state === 'full' ? 'peek' : 'full'); return; }
       this.el.dispatchEvent(new Event('sheetchange'));
@@ -126,7 +126,7 @@ export class Sheet {
     this.state = state;
     this.el.classList.toggle('open', state !== 'closed');
     this.el.dataset.state = state;
-    if (this.isMobile()) this.el.style.height = state === 'full' ? `${this.full * 100}dvh` : state === 'peek' ? `${this.peek * 100}dvh` : '';
+    if (this.isMobile()) this.el.style.height = state === 'full' ? `${this.full * 100}%` : state === 'peek' ? `${this.peek * 100}%` : '';
     else this.el.style.height = '';
     if (state === 'closed' && this.onClose) this.onClose();
     this.el.dispatchEvent(new Event('sheetchange'));

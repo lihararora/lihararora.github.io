@@ -1,3 +1,4 @@
+import { guide } from '../../dharma/guide.js';
 // Shakti: the Sri Yantra at the top, then the nine enclosures in three chapters (outer, middle, inner), then the
 // Lord who is half woman, then her texts.
 import { STORIES, TEXTS, THREADS, GODS, LIGHT, RAKTABIJA, SOURCES } from './content.js';
@@ -13,7 +14,6 @@ import { mountJoin } from './ardhanari.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const small = () => innerWidth <= 860;
 const byId = Object.fromEntries(STORIES.map((s) => [s.id, s]));
 const textOf = Object.fromEntries(TEXTS.map((t) => [t.key, t]));
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -60,23 +60,19 @@ function card(s, { panel } = {}) {
 }
 
 function go(id) {
-  closeSheet();
+  reader.leavePanel();
   const target = document.getElementById(id);
   if (!target) return;
   target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: target.offsetHeight > innerHeight * 0.8 ? 'start' : 'center' });
   target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
 }
 
-// ------------------------------------------------------------------ the side panel (a bottom sheet on phones)
-const panel = $('#panel'), scrim = $('#sheet-scrim');
-function openSheet() { if (!small()) return; panel.classList.add('open'); scrim.hidden = false; }
-function closeSheet() { panel.classList.remove('open'); scrim.hidden = true; }
-scrim.addEventListener('click', closeSheet);
-const closeBtn = '<button type="button" class="panel-close" aria-label="Close">×</button>';
-function wirePanel() { panel.querySelector('.panel-close')?.addEventListener('click', closeSheet); }
+// The shared guide manages the tabs, selection, back links and mobile sheet.
+const panel = $('#panel-content');
 
 function showHub() {
-  panel.innerHTML = `${closeBtn}<div class="panel-hub">
+  panel.innerHTML = `<div class="panel-hub">
+    <button class="replay btn quiet" type="button">▷ Play introduction</button>
     <p class="eyebrow">How to read the yantra</p>
     <h2>Nine enclosures, one Goddess</h2>
     <p>The Sri Yantra is the diagram of the Goddess Lalita Tripurasundari. Four triangles point up, for Shiva; five point down, for Shakti. Woven together they make forty-three small triangles, held in lotuses and a square with four gates.</p>
@@ -88,39 +84,26 @@ function showHub() {
     </ul>
     <p class="fine">The triangles follow Pustynski's exact solution (2014). Which way round the triangles go is the Vamakeshvara Tantra's reading; the Lakshmidhara school reverses it. Which ring holds each story is this page's reading, not the tradition's.</p>
   </div>`;
-  wirePanel();
 }
 
 function showRing(rg) {
-  yantra.highlightRing(rg.key);
   const list = STORIES.filter((s) => s.ring === rg.key), color = RING_COLORS[rg.key - 1];
   const tier = TIERS.find((t) => t.rings.includes(rg.key));
-  panel.innerHTML = `${closeBtn}<div class="panel-act" style="--c:${color}">
+  panel.innerHTML = `<div class="panel-act" style="--c:${color}">
     <div class="pa-top"><span class="pa-syl">${rg.key}</span><div><p class="eyebrow">Enclosure ${rg.key} · ${rg.part}</p><h2>${rg.name}</h2></div></div>
     <p>${rg.gloss}.</p>
     <ol class="pa-list">${list.map((s) => `<li><button type="button" data-id="${s.id}"><i style="background:${textOf[s.text].color}"></i>${s.title}<span>${textOf[s.text].short}</span></button></li>`).join('')}</ol>
     <a class="btn quiet" href="#ring-${rg.key}">Read ${tier.name.toLowerCase()} ↓</a></div>`;
-  panel.querySelectorAll('[data-id]').forEach((b) => b.addEventListener('click', () => yantra.select(b.dataset.id)));
-  wirePanel(); openSheet();
 }
 
-function showStory(id, opts = {}) {
-  const s = byId[id]; if (!s) return;
-  const rg = RINGS[s.ring - 1];
-  panel.innerHTML = closeBtn;
-  if (!opts.thread) {
-    const back = document.createElement('button');
-    back.type = 'button'; back.className = 'panel-back'; back.textContent = `‹ Ring ${rg.key} · ${rg.name}`;
-    back.addEventListener('click', () => showRing(rg));
-    panel.append(back);
-  }
+function showStory(s) {
+  const { id } = s;
   panel.append(card(s, { panel: true }));
   const d = deepOf(s), more = document.createElement('a');
   more.className = 'panel-more'; more.href = `#${d ? d[1] : id}`;
   more.textContent = d ? d[2] : 'See it in its chapter ↓';
   more.addEventListener('click', (e) => { e.preventDefault(); go(d ? d[1] : id); });
   panel.append(more);
-  wirePanel(); if (!opts.thread) openSheet();
 }
 
 // ------------------------------------------------------------------ the three chapters
@@ -207,13 +190,15 @@ function watchNav() {
 // ------------------------------------------------------------------ boot
 const yantra = mountYantra($('#yantra-root'), {
   controls: $('#yantra-controls'), stories: STORIES, texts: TEXTS, threads: THREADS,
-  onSelect: (id, opts) => showStory(id, opts), onRing: showRing, onHub: () => { yantra.highlightRing(null); showHub(); openSheet(); },
+  onSelect: (id, opts) => reader.story(id, opts),
+  onRing: group => reader.group(group),
+  onHub: () => reader.about(),
 });
-showHub();
+$('.summary').textContent = `Follow ${STORIES.length} stories of the Goddess from the outer gates of the Sri Yantra to the point at its heart.`;
+const reader = guide({drawing: yantra, groups: RINGS.map((ring,i)=>({...ring,color:RING_COLORS[i]})), sources: TEXTS, showGroup: showRing, stories: STORIES, showHub, showStory});
 buildTiers();
 buildJoin();
 buildTexts();
 $('#foot-sources').innerHTML = SOURCES + ' Pitha sites follow D. C. Sircar, <i>The Sakta Pithas</i> (1948); the Mahavidyas follow David Kinsley, <i>Tantric Visions of the Divine Feminine</i> (1997).';
 watchNav();
-if (!location.hash || location.hash === '#yantra') yantra.intro();
-else requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());

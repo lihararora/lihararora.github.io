@@ -1,4 +1,5 @@
 ---
+import Cover from "./Cover.astro";
 import { TOPICS, excerpt, readingMinutes, fmtDate, type Post } from '../lib/site';
 interface Props { posts: Post[] }
 const { posts } = Astro.props;
@@ -16,7 +17,7 @@ for (const p of posts) {
         {list.map((p) => (
           <li class="post-row" data-topic={p.data.topic} style={`--c:${TOPICS[p.data.topic].color}`}>
             <a href={`/blog/${p.id}`}>
-              <i class="star" aria-hidden="true"></i>
+              <Cover post={p} />
               <div class="row-copy">
                 <h3>{p.data.title}</h3>
                 <p>{excerpt(p, 28)}</p>

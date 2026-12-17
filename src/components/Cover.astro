@@ -1,0 +1,10 @@
+---
+import { type Post } from '../lib/site';
+interface Props { post: Post }
+const { post } = Astro.props;
+const image = post.data.image;
+const thumb = image?.replace(/^\/images\/(understood|convenience|monk)\.jpeg$/, '/images/$1.webp');
+---
+<div class="cover">
+  {thumb ? <img src={thumb} loading="lazy" alt="" /> : <img src="/images/cascades-small.webp" loading="lazy" alt="" />}
+</div>

@@ -17,7 +17,7 @@ security.
 
 In case you don't feel like reading more, here's the TLDR:
 
-***"Security is all about Context***
+***Security is all about context.***
 
 
 
@@ -45,25 +45,23 @@ The simplest possible example that I could think of off the top of my head is
 related to a Cross-Site Scripting mitigation technique. The most common advice
 on this problem, which experts usually give, is: *"Use context appropriate
 encoding"* (notice the word "context"?). It simply means that just *any* output
-encoding cannot guarantee full-proof protection against XSS attacks. What else
+encoding cannot guarantee foolproof protection against XSS attacks. What else
 could go wrong if we just HTML encode the output? Well, the application might be
 inserting these user inputs into JavaScript or into the event handlers, in which
 case HTML encoding is not the correct mitigation. Now the question is if it is
 enough to just escape all inputs with respect to JavaScript and HTML? Again, it
 depends!  What if the application has an import to CSV functionality, allowing
-others to import user data in CSV (Comma Seperated Values) format? An attacker
+others to import user data in CSV (Comma Separated Values) format? An attacker
 can use this to insert spreadsheet formulae, which can lead to arbitrary command
-execution on victim’s computer. For more information on this, read [Comma
-Separated Vulnerabilities](http://www.contextis.com/resources/blog/comma-separated-vulnerabilities/). The
+execution on victim’s computer. For more information on this, read [OWASP on CSV injection](https://owasp.org/www-community/attacks/CSV_Injection). The
 point is, it is hard to devise a proper mitigation mechanism for an attack,
 without understanding the context.
 
-Yet another example (kind of lame, but apt with regards to this post’s topic):
-Apple claims that [*your fingerprint is the perfect
-password*](https://www.apple.com/iphone-6/touch-id/). Well, they are absolutely
-right! But this cannot be true in every context. For instance:
-<blockquote class="twitter-tweet tw-align-center" data-lang="en" style="align:center; margin:auto"><p lang="en" dir="ltr" style="align:center; margin:auto">I woke this morning to find my 7 y/o levering my finger onto the TouchID sensor of my phone. Maybe time to go back to passwords.</p>&mdash; Matthew Green (@matthew_d_green) <a style="align:center; margin:auto" href="https://twitter.com/matthew_d_green/status/537236790000615426">November 25, 2014</a></blockquote>
-<script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
+One more example is [Touch ID on the iPhone 6](https://support.apple.com/en-us/111954). Whether fingerprint authentication is the right choice depends on who else might have access to the phone.
+
+> I woke this morning to find my 7 y/o levering my finger onto the TouchID sensor of my phone. Maybe time to go back to passwords.
+>
+> — Matthew Green, [November 25, 2014](https://twitter.com/matthew_d_green/status/537236790000615426)
 
 I’m sure that by now, you all would have realized that this is the reason why
 any advice/solution/answer, that you've received or you'll ever receive from a

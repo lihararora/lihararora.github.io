@@ -1,3 +1,4 @@
+import { atlasLayout, tilt } from './atlas.js';
 // The WebGL universe: stars, threads, nebulae, camera flights, path and journey trails.
 // One draw call for all stars, one for all threads, so it scales to thousands of nodes.
 
@@ -64,6 +65,9 @@ export class Cosmos {
     this.edgeHi = new Float32Array(graph.edges.length);
     this.morph = null;
 
+    this.galaxies = graph.data.layouts.find(l=>l.key==='galaxy');
+    this.lastAtlasAspect=this.camera.aspect;
+    this.atlas = atlasLayout(this.galaxies,graph.nodes,this.camera.aspect);
     this.buildSky();
     this.buildDust();
     this.applyLayoutImmediate('galaxy');
@@ -111,17 +115,20 @@ export class Cosmos {
         void main(){
           float lon = (vUv.x - 0.5) * 6.2831853, lat = (vUv.y - 0.5) * 3.14159265;
           vec3 d = vec3(cos(lat)*cos(lon), sin(lat), cos(lat)*sin(lon));
-          float band = exp(-pow(d.y*2.4 + 0.25*sin(d.x*3.0), 2.0));
+          float b = (d.y+.72)*5.0 - 0.85*sin(d.x*3.4);
+          float band = exp(-b*b);
           float n = fbm(d*2.6 + vec3(3.1, 0.7, 1.9));
           float m = fbm(d*5.5 + vec3(n*1.5));
           float neb = smoothstep(0.45, 0.95, n*0.75 + m*0.45);
-          vec3 col = vec3(0.010, 0.008, 0.026);
-          col += vec3(0.085, 0.045, 0.16) * neb * (0.3 + 0.7*band);
-          col += vec3(0.02, 0.075, 0.095) * smoothstep(0.55, 0.9, m) * band * 0.6;
-          col += vec3(0.20, 0.13, 0.05) * pow(smoothstep(0.62, 1.0, n*0.6+m*0.6), 3.0) * band;
-          col += vec3(0.020, 0.016, 0.040) * band;
-          vec3 q = d*560.0; float s = hash(floor(q));
-          col += vec3(0.80,0.78,0.95) * step(0.9982, s) * (0.25 + 0.75*hash(floor(q)+3.7)) * 0.55;
+          float clouds=fbm(d*19.0 + vec3(3.0*m,2.4*n,n*2.0));
+          float filament=fbm(d*64.0+vec3(5.5*clouds));
+          float haze=clamp(0.27 + 1.5*neb + (clouds-.51)*1.6 + (filament-.5)*.65,0.,1.4);
+          vec3 col = vec3(.008,.021,.056);
+          col += vec3(.068,.16,.26)*haze*(.15+.74*band);
+          col += vec3(.18,.054,.117)*smoothstep(.39,.88,n)*haze;
+          col += vec3(.20,.115,.044)*pow(haze,2.5)*band*.38;
+          float s=hash(floor(d*886.0));
+          col += vec3(.91,.89,1.)*step(.988,s)*(.12+.24*band)*hash(floor(d*886.0)+.24);
           gl_FragColor = vec4(col, 1.0);
         }`,
     });
@@ -148,7 +155,7 @@ export class Cosmos {
   }
 
   buildDust() {
-    const count = this.mobile ? 2500 : 5000;
+    const count = this.mobile ? 4500 : 9600;
     const g = new THREE.BufferGeometry();
     const p = new Float32Array(count * 3), s = new Float32Array(count), ph = new Float32Array(count);
     let seed = 7;
@@ -176,7 +183,7 @@ export class Cosmos {
   }
 
   // ------------------------------------------------------------------ layout
-  layoutData(key) { return this.graph.data.layouts.find((l) => l.key === key); }
+  layoutData(key) { return key==="galaxy" ? this.atlas : this.graph.data.layouts.find((l) => l.key === key); }
 
   applyLayoutImmediate(key) {
     const L = this.layoutData(key);
@@ -189,7 +196,7 @@ export class Cosmos {
     const L = this.layoutData(key);
     this.from.set(this.pos);
     for (let i = 0; i < this.N * 3; i++) this.to[i] = L.positions[i];
-    this.morph = { t0: performance.now(), dur: 2600 };
+    this.morph = { t0: performance.now(), dur: this.reducedMotion ? 1 : 1400 };
     this.layoutKey = key;
     this.fadeNebulae(key);
     this.emit('layout', key);
@@ -251,7 +258,7 @@ export class Cosmos {
           float sel = abs(aIndex - uSel) < 0.5 ? 1.0 : 0.0;
           float pulse = aHi * (1.0 + 0.25*sin(uTime*3.0 + aPhase));
           float s = aSize * tw * (1.0 + 0.55*hov + 0.6*sel + 0.9*pulse);
-          gl_PointSize = clamp(s * uScale / -mv.z, 2.4, 200.0) * uPR;
+          gl_PointSize = clamp(s * uScale / -mv.z * 1.45, 5.8, 78.0) * uPR;
           vColor = color; vAlpha = aAlpha; vHi = max(max(hov, sel), aHi);
           vSpike = smoothstep(9.0, 22.0, aSize) + vHi*0.6;
         }`,
@@ -299,11 +306,11 @@ export class Cosmos {
     g.setAttribute('aHi', this.edgeHiAttr);
     this.edgeMat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true,
-      uniforms: { uTime: { value: 0 }, uBase: { value: 0.2 } },
+      uniforms: { uTime: { value: 0 }, uBase: { value: 0.26 } },
       vertexShader: `attribute float aT; attribute float aAlpha; attribute float aHi;
         varying float vT; varying float vA; varying float vHi; varying vec3 vC; varying float vFar;
         void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*mv;
-          vT = aT; vA = aAlpha; vHi = aHi; vC = color; vFar = smoothstep(5200.0, 900.0, -mv.z); }`,
+          vT = aT; vA = aAlpha; vHi = aHi; vC = color; vFar = 1.0-smoothstep(900.0, 5200.0, -mv.z); }`,
       fragmentShader: `uniform float uTime; uniform float uBase;
         varying float vT; varying float vA; varying float vHi; varying vec3 vC; varying float vFar;
         void main(){
@@ -381,12 +388,12 @@ export class Cosmos {
         void main(){
           vec2 p = vUv - 0.5; float r = length(p)*2.0; if (r > 1.0) discard;
           float ang = atan(p.y, p.x);
-          float arms = 0.5 + 0.5*cos(2.0*ang - r*7.0 + uSeed*6.283 + uTime*0.015);
+          float arms = 0.5 + 0.5*cos(3.0*ang - r*13.0 + uSeed*6.283 + uTime*0.015);
           float n = fbm(vec2(ang*1.6 + uSeed*10.0, r*4.0 - uTime*0.01) + p*3.0);
           float fall = pow(1.0 - smoothstep(0.0, 1.0, r), 1.7);
           float core = exp(-r*r*14.0)*0.55;
           float a = (fall * (0.25 + 0.75*arms) * (0.35 + 0.9*n) + core) * uOpacity;
-          gl_FragColor = vec4(uColor * a, a);
+          gl_FragColor = vec4(mix(uColor,vec3(.94,.87,.74),core*.48) * a, min(1.0,a+.13));
         }`,
     });
     this.ensureNebulae(this.layoutKey);
@@ -408,7 +415,7 @@ export class Cosmos {
       const mat = this.nebulaMat(this.groupColor(key, g), (k++ * 0.37) % 1);
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
       mesh.position.set(...info.c);
-      const s = Math.max(60, info.r * 3.2);
+      const s = Math.max(60, info.r * 3.65);
       mesh.scale.set(s, s, 1);
       mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...info.n).normalize());
       group.add(mesh);
@@ -509,7 +516,7 @@ export class Cosmos {
     if (!_dir) { dir.y = Math.max(dir.y, 0.18); dir.normalize(); }
     const toPos = toTarget.clone().add(dir.multiplyScalar(distance));
     const travel = fromTarget.distanceTo(toTarget);
-    const dur = duration ?? Math.min(2600, 1100 + travel * 1.1);
+    const dur = this.reducedMotion ? 1 : duration ?? Math.min(2600, 1100 + travel * 1.1);
     this.flight = { t0: performance.now(), dur, fromPos, fromTarget, toPos, toTarget, lift: Math.min(travel * 0.35, 700), onDone };
     this.setIdle(false);
   }
@@ -533,6 +540,7 @@ export class Cosmos {
 
   /** Distance at which the whole current layout fits the view. */
   overviewDistance() {
+    if(this.layoutKey === "galaxy") return this.atlas.distance;
     const L = this.layoutData(this.layoutKey).positions;
     let r = 0;
     for (let i = 0; i < L.length; i += 3) r = Math.max(r, Math.hypot(L[i], L[i + 1] * 1.4, L[i + 2]));
@@ -546,6 +554,7 @@ export class Cosmos {
     const dir = this.camera.position.clone().sub(this.controls.target);
     dir.y = 0; if (dir.lengthSq() < 1) dir.set(0.3, 0, 1);
     dir.normalize().multiplyScalar(Math.cos(0.62)).setY(Math.sin(0.62));
+    if(this.layoutKey === "galaxy") dir.set(0,Math.sin(tilt),Math.cos(tilt));
     this.flyTo(new THREE.Vector3(0, 0, 0), d, { ...opts, keepDirection: true, _dir: dir });
   }
 
@@ -691,7 +700,25 @@ export class Cosmos {
   resize() {
     const w = this.container.clientWidth, h = this.container.clientHeight;
     this.width = w; this.height = h;
+    const previousAspect = this.lastAtlasAspect ?? this.camera.aspect;
     this.camera.aspect = w / h;
+    if(Math.abs(previousAspect - w/h) > .015){
+      this.lastAtlasAspect=w/h;
+      const distance=this.camera.position.distanceTo(this.controls.target);
+      const home=Math.abs(this.atlas.distance-distance)<15 && this.controls.target.length()<2;
+      this.atlas=atlasLayout(this.galaxies,this.graph.nodes,w/h);
+      this.nebulaGroups.galaxy.children.forEach((mesh,i)=>{
+        const info=Object.values(this.atlas.groups)[i];
+        mesh.position.set(...info.c);
+        mesh.scale.set(info.r*3.65,info.r*3.65,1);
+      });
+      if(this.layoutKey==='galaxy'){
+        if(this.morph) this.to.set(this.atlas.positions);
+        else { this.applyLayoutImmediate('galaxy'); this.posAttr.needsUpdate=true; this.updateEdgeGeometry(); }
+        if(home) this.flyHome({ duration:240 });
+        else if(this.selected!=null) this.flyToNode(this.selected,{duration:240});
+      }
+    }
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
     this.applyViewOffset();
@@ -711,13 +738,13 @@ export class Cosmos {
     if (!this.flight && !this.userActive && !this.controls.autoRotate && now - this.lastInteraction > 24000) this.setIdle(true);
     this.controls.update();
 
-    const u = this.time;
+    const u = this.reducedMotion ? 0 : this.time;
     this.starMat.uniforms.uTime.value = u;
     this.edgeMat.uniforms.uTime.value = u;
     this.dustMat.uniforms.uTime.value = u;
     // nebula cross-fade between layouts
     for (const [key, grp] of Object.entries(this.nebulaGroups)) {
-      const target = key === this.nebulaTargetKey ? (this.mobile ? 0.36 : 0.42) : 0;
+      const target = key === this.nebulaTargetKey ? (this.mobile ? 0.66 : 0.74) : 0;
       grp.children.forEach((m, j) => {
         const un = m.material.uniforms;
         un.uOpacity.value += (target - un.uOpacity.value) * Math.min(1, dt * (target ? 0.9 : 2.2));

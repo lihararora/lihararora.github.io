@@ -29,7 +29,7 @@ jobs:
       - name: Check key pages exist
         run: |
           for f in index.html blog.html about.html quotes.html security-resources.html privacy.html 404.html rss.xml \
-                   sitemap-index.xml CNAME favicon.svg cosmos/index.html blog/price-of-being-understood.html; do
+                   sitemap-index.xml CNAME favicon.svg cosmos/index.html shiva/index.html shakti/index.html blog/price-of-being-understood.html; do
             test -f "dist/$f" || { echo "missing dist/$f"; exit 1; }
           done
           ls dist dist/blog

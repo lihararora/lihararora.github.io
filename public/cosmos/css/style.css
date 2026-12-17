@@ -69,12 +69,12 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 0.86em; color: va
 #tooltip.show { opacity: 1; }
 
 /* ---------------------------------------------------------------- top bar */
-.topbar {
+.map-bar {
   position: absolute; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; gap: 18px;
   padding: 16px 20px; pointer-events: none;
   background: linear-gradient(180deg, rgba(4, 3, 11, 0.7), rgba(4, 3, 11, 0));
 }
-.topbar > * { pointer-events: auto; }
+.map-bar > * { pointer-events: auto; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; flex: none; }
 .brand-mark { width: 34px; height: 34px; border-radius: 50%; position: relative; box-shadow: 0 0 0 1px rgba(217, 178, 106, 0.55) inset; }
 .brand-mark::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(217, 178, 106, 0.35) inset; animation: spin 40s linear infinite; border-top: 1px solid var(--gold-2); }
@@ -310,7 +310,7 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 0.86em; color: va
 
 .intro { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(ellipse at center, rgba(4, 3, 11, 0.55), rgba(4, 3, 11, 0.85)); opacity: 0; transition: opacity 0.9s; }
 .intro.show { opacity: 1; }
-#app.intro-on #labels, #app.intro-on .topbar, #app.intro-on .hud, #app.intro-on .layout-switch, #app.intro-on .dock { opacity: 0; pointer-events: none; transition: opacity 0.8s; }
+#app.intro-on #labels, #app.intro-on .map-bar, #app.intro-on .hud, #app.intro-on .layout-switch, #app.intro-on .dock { opacity: 0; pointer-events: none; transition: opacity 0.8s; }
 .intro[hidden], [hidden] { display: none !important; }
 .intro-inner { max-width: 620px; text-align: center; display: flex; flex-direction: column; align-items: center; }
 .intro h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 8vw, 78px); letter-spacing: 0.08em; margin: 22px 0 10px; line-height: 1; background: linear-gradient(180deg, #fff6df, var(--gold) 120%); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -326,8 +326,8 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 0.86em; color: va
 @keyframes breathe { 0%, 100% { opacity: 0.5; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.1); } }
 @keyframes rise { from { opacity: 0; transform: translateY(-4px); } }
 
-#app.booting .topbar, #app.booting .hud, #app.booting .layout-switch { opacity: 0; }
-.topbar, .hud { transition: opacity 1.2s 0.3s; }
+#app.booting .map-bar, #app.booting .hud, #app.booting .layout-switch { opacity: 0; }
+.map-bar, .hud { transition: opacity 1.2s 0.3s; }
 
 /* card open on desktop: keep the layout switch clear of the card */
 @media (min-width: 761px) {
@@ -344,7 +344,7 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 0.86em; color: va
 /* ---------------------------------------------------------------- mobile */
 @media (max-width: 760px) {
   body { font-size: 14px; }
-  .topbar { padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; gap: 10px; }
+  .map-bar { padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; gap: 10px; }
   .brand-text { display: none; }
   .brand-mark { width: 30px; height: 30px; }
   .search input { height: 42px; font-size: 17px; padding-right: 16px; }

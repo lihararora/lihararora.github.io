@@ -1,3 +1,6 @@
+---
+import SiteHeader from '../../components/SiteHeader.astro';
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,17 +10,20 @@
   <meta name="description" content="The stories of the Goddess, from the Devi Mahatmya, the Devi Bhagavata, the Lalitopakhyana and more, set on the nine enclosures of the Sri Yantra, with the Lord who is half woman.">
   <meta name="theme-color" content="#07050c">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307050c'/%3E%3Cpath d='M32 52 12 18h40z' fill='none' stroke='%23f08fb0' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M32 12 50 44H14z' fill='none' stroke='%23d9b26a' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23ff3b5c'/%3E%3C/svg%3E">
-  <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/shakti.css">
+  <link rel="preload" href="/shakti/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shakti/css/shakti.css">
+  <link rel="stylesheet" href="/dharma/guide.css">
 </head>
-<body>
-  <header class="top" id="top">
-    <a class="home-brand" href="/" aria-label="Rahil Arora, back to the home page"><img src="/images/blackhole.svg" alt="" width="54" height="34"></a>
+<body class="shakti">
+  <SiteHeader current="/shakti/">
+    <a class="wordmark" href="#yantra"><span class="deva" lang="sa">शक्ति</span><span>Shakti</span></a>
+  </SiteHeader>
+  <div class="top" id="top">
     <a class="wordmark" href="#yantra"><span class="deva" lang="sa">शक्ति</span><span>Shakti</span></a>
     <nav class="sections" aria-label="Sections">
       <a href="#yantra">Yantra</a><a href="#outer">Outer</a><a href="#middle">Middle</a><a href="#inner">Inner</a><a href="#join">One</a><a href="#texts">Texts</a>
     </nav>
-  </header>
+  </div>
 
   <main id="main">
     <section class="hero" id="yantra" aria-label="The Sri Yantra">
@@ -25,11 +31,18 @@
         <div class="star yantra" id="yantra-root"></div>
         <div class="hero-side">
           <div class="hero-title">
-            <p class="eyebrow">The Goddess, from the outer square to the point</p>
-            <h1><span class="deva" lang="sa">श्री चक्र</span><span>The Sri Yantra</span></h1>
+            <p class="eyebrow">The Goddess in nine enclosures</p>
+            <h1><span class="deva" lang="sa">श्री चक्र</span><span>The <em>Sri Yantra</em></span></h1>
+            <p class="summary"></p>
           </div>
           <div class="star-controls" id="yantra-controls"></div>
-          <aside class="panel" id="panel" aria-live="polite"></aside>
+          <div id="reading-view" role="tabpanel">
+            <div class="directory"></div>
+            <aside class="panel" id="panel" aria-live="polite">
+              <button class="panel-close" type="button" aria-label="Close">×</button>
+              <div id="panel-content"></div>
+            </aside>
+          </div>
         </div>
       </div>
     </section>
@@ -42,7 +55,7 @@
       <div class="section-head">
         <p class="eyebrow">Where every story comes from</p>
         <h2>Her Texts</h2>
-        <p class="lede">The Goddess has no single scripture the way Shiva has his Purana. Her stories run through many texts, from a few chapters of the Markandeya Purana to medieval lists of holy places. Every card names its source.</p>
+        <p class="lede">Stories of the Goddess run through many texts, from a few chapters of the Markandeya Purana to medieval lists of holy places. Every card names its source.</p>
       </div>
       <div class="book-index" id="text-index"></div>
     </section>
@@ -54,6 +67,6 @@
   </main>
 
   <div class="sheet-scrim" id="sheet-scrim" hidden></div>
-  <script type="module" src="js/main.js"></script>
+  <script is:inline type="module" src="/shakti/js/main.js"></script>
 </body>
 </html>

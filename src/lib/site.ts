@@ -14,8 +14,9 @@ type NavLink = { label: string; href: string; note?: string };
 type NavItem = NavLink | { label: string; children: NavLink[] };
 
 /** The spiritual pages, grouped under one menu item. */
+export const TRADITIONS_LABEL = 'Dharma';
 export const DHARMA: NavLink[] = [
-  { label: 'Sanatan Cosmos', href: '/cosmos/', note: 'The whole tradition as one sky' },
+  { label: 'Sanatan Cosmos', href: '/cosmos/', note: 'An interactive map of Sanatan Dharma' },
   { label: 'Shiva', href: '/shiva/', note: 'The Shiva Purana in five syllables' },
   { label: 'Shakti', href: '/shakti/', note: 'The Goddess in the Sri Yantra' },
 ];
@@ -23,7 +24,7 @@ export const DHARMA: NavLink[] = [
 export const NAV: NavItem[] = [
   { label: 'Writing', href: '/blog' },
   { label: 'Security', href: '/security-resources' },
-  { label: 'Dharma', children: DHARMA },
+  { label: TRADITIONS_LABEL, children: DHARMA },
   { label: 'Quotes', href: '/quotes' },
   { label: 'About', href: '/about' },
 ];

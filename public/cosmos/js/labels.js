@@ -20,6 +20,9 @@ export class Labels {
     this.forced = new Set();
     this.emph = new Set();
     this.frame = 0;
+    const clearSizes = () => this.galaxyEls.forEach(el=>{el._w=0;el._h=0;});
+    document.fonts.addEventListener('loadingdone', clearSizes);
+    window.addEventListener('resize', clearSizes);
     this.assignment = new Map(); // node -> pool slot
     this.o = {};
   }
@@ -36,10 +39,21 @@ export class Labels {
       if (layoutKey === 'galaxy') { const G = this.graph.galaxies.get(g); title = G.name; sub = G.subtitle; }
       else if (layoutKey === 'type') { title = this.graph.types.get(g).label; sub = ''; }
       else { const E = this.graph.eras.get(g); title = E.label; sub = E.blurb; }
-      const el = document.createElement('div');
+      const el = document.createElement('button');
       el.className = 'galaxy-label';
+      el.style.setProperty('--tint',this.cosmos.groupColor(layoutKey,g));
+      el.setAttribute('aria-label','Focus on '+title);
+      el.title=title+(sub?' · '+sub:'');
+      el.onclick=()=>{
+        const c=this.cosmos;
+        const point=c.layoutData(layoutKey).groups[g];
+        const target=c.controls.target.clone().set(...point.c);
+        c.flyTo(target,point.r*(this.mobile?5.6:3.1),{duration:850});
+      };
       el.innerHTML = `<span class="gl-title"></span><span class="gl-sub"></span>`;
-      el.firstChild.textContent = title;
+      el.firstChild.textContent = this.mobile && layoutKey==='galaxy'
+        ? ({bhakti:'Saints',vedic:'Vedic',shakta:'Devi',tirtha:'Places',darshana:'Ideas',ramayana:'Ramayana',mahabharata:'Mahabharata'}[g]||title)
+        : title;
       el.lastChild.textContent = sub;
       el.dataset.group = g;
       this.layer.appendChild(el);
@@ -52,29 +66,31 @@ export class Labels {
     const W = c.width, H = c.height;
     const camDist = c.camera.position.distanceTo(c.controls.target);
     this.frame++;
-    const far = Math.min(1, Math.max(0, (camDist - 380) / 500));
+    const far = Math.min(1, Math.max(0, (camDist - 475) / 355));
     const L = c.layoutData(c.layoutKey);
     const boxes = [];
     // nearer galaxies claim their space first; overlapping titles yield
     const order = [...this.galaxyEls.keys()].map((grp) => {
       const info = L.groups[grp];
-      const v = new c.camera.position.constructor(info.c[0], info.c[1] + info.r * 0.6, info.c[2]);
+      const v = new c.camera.position.constructor(info.c[0], info.c[1], info.c[2]);
       const dist = v.distanceTo(c.camera.position);
       v.project(c.camera);
       return { grp, info, v, dist };
     }).sort((a, b) => a.dist - b.dist);
-    for (const { grp, v } of order) {
+    for (const { grp, v, info, dist } of order) {
       const el = this.galaxyEls.get(grp);
       const on = v.z > -1 && v.z < 1;
-      const x = (v.x * 0.5 + 0.5) * W, y = (-v.y * 0.5 + 0.5) * H;
-      const w = (el._w ||= el.firstChild.textContent.length * (this.mobile ? 11 : 13.5) + 20), h = this.mobile ? 22 : 40;
+      const x = (v.x * 0.5 + 0.5) * W, y = (-v.y * 0.5 + 0.5) * H - Math.min(this.mobile?47:89, H*info.r*.79/dist);
+      const w = (el._w ||= el.offsetWidth+8), h = (el._h ||= el.offsetHeight+6);
+      const inBounds = x>w/2 && x<W-w/2 && y>h+(this.mobile?53:62) && y<H-(this.mobile?136:75);
       const box = { x0: x - w / 2, x1: x + w / 2, y0: y - h, y1: y };
       const clash = boxes.some((b) => !(box.x1 < b.x0 || box.x0 > b.x1 || box.y1 < b.y0 || box.y0 > b.y1));
       const quiet = state => (state === 'path' ? 0.35 : 1);
-      const target = on && !clash ? far * (c.morph ? 0.25 : 0.82) * quiet(this.mode) : 0;
+      const target = inBounds && on && !clash ? far * (c.morph ? 0.25 : 1) * quiet(this.mode) : 0;
       if (on && !clash && target > 0.05) boxes.push(box);
       el._op = (el._op ?? 0) + (target - (el._op ?? 0)) * 0.12;
       el.style.opacity = el._op.toFixed(3);
+      if (el.inert !== (target<.4)) el.inert=target<.4;
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -100%)`;
     }
     const recompute = this.frame % 3 === 1 || this.cosmos.flight || this.cosmos.morph;
@@ -90,7 +106,8 @@ export class Labels {
         const px = c.pixelSize(i);
         const forced = this.forced.has(i);
         // labels appear once a star is big enough on screen; hubs earlier
-        const reveal = forced ? 1 : Math.min(1, Math.max(0, (px - 7.5) / 9));
+        const reveal = forced ? 1 : Math.min(1, Math.max(0, (px - 7.5) / 9)) * (1-far);
+        if(!forced && (o.y<92 || o.y>H-(this.mobile?150:85) || o.x<38 || o.x>W-38)) continue;
         if (!forced && reveal <= 0) continue;
         const score = (forced ? 1e6 : 0) + (this.emph.has(i) ? 1e6 : 0) + px * (1 + Math.log2(1 + g.nodes[i].deg) * 0.35);
         cand.push({ i, x: o.x, y: o.y, px, score, reveal });

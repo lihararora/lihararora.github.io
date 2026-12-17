@@ -16,20 +16,20 @@ But this obsession with a friction-free life is the most expensive thing we cons
 
 #### Cost to the Body
 
-*The Problem:* Quick-fix packaged foods are designed for shelf life, not human health. We trade minutes saved on cooking for long-term health debt due to preservatives, high sugar/sodium, and compromised nutrition.
+*The Problem:* Some ready meals are high in sodium or added sugar. A quick meal can also be nutritious. [Preservatives](https://www.fda.gov/food/food-additives-and-gras-ingredients-information-consumers/types-food-ingredients) can help keep food safe.
 
-*The Reality:* The effort of choosing and preparing whole, fresh food meal from scratch is not a hassle—it's necessary self-care.
+*The Reality:* The effort of choosing ingredients and preparing a meal from scratch is not a hassle—it's necessary self-care.
 
 #### Cost to the Planet
 
-*The Problem:* Quick commerce, minute-delivery, and unnecessarily fast transport (like flying private) are wildly inefficient. This demand for instant gratification creates increased emissions, inefficient routing, and a massive surge in single-use packaging and waste.
+*The Problem:* When a tight delivery window leaves less room to combine orders, it can mean more trips for the same number of parcels.
 
-*The Reality:* We pay an immediate environmental debt every time we prioritize speed over sustainability.
+*The Reality:* The cost depends on how a delivery is packed, routed and transported.
 
 #### Cost to the Mind
 
-*The Problem:* Convenience is a shortcut to a dopamine hit. We replace the slow, meaningful satisfaction of effort with the instant, shallow gratification of a quick scroll or click. This erodes our patience and trains our brains to expect immediate rewards.
+*The Problem:* A quick scroll or click can feel especially rewarding when the alternative takes patience.
 
-*The Reality:* This chase for the fastest fix is the core mechanism fueling compulsive consumption, addiction, and the destructive need for instant results, leaving the mind perpetually dissatisfied.
+*The Reality:* What slower satisfaction might we miss when we reach for the fastest fix?
 
 **The illusion of effortlessness impacts our wellness and our future. We must be critically conscious of the convenience we choose.**

@@ -1,3 +1,6 @@
+---
+import SiteHeader from '../../components/SiteHeader.astro';
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,17 +10,20 @@
   <meta name="description" content="All seven books of the Shiva Purana, arranged on the five syllables Na Ma Shi Va Ya and Shiva's five acts: creation, preservation, dissolution, concealment and grace.">
   <meta name="theme-color" content="#05060d">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060d'/%3E%3Cpath d='M32 8 46 52 9 25h46L18 52z' fill='none' stroke='%23d9b26a' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/shiva.css">
+  <link rel="preload" href="/shiva/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shiva/css/shiva.css">
+  <link rel="stylesheet" href="/dharma/guide.css">
 </head>
-<body>
-  <header class="top" id="top">
-    <a class="home-brand" href="/" aria-label="Rahil Arora, back to the home page"><img src="/images/blackhole.svg" alt="" width="54" height="34"></a>
+<body class="shiva">
+  <SiteHeader current="/shiva/">
+    <a class="wordmark" href="#star"><span class="deva" lang="sa">शिव</span><span>Shiva</span></a>
+  </SiteHeader>
+  <div class="top" id="top">
     <a class="wordmark" href="#star"><span class="deva" lang="sa">शिव</span><span>Shiva</span></a>
     <nav class="sections" aria-label="Sections">
       <a href="#star">Star</a><a href="#na">Na</a><a href="#ma">Ma</a><a href="#shi">Shi</a><a href="#va">Va</a><a href="#ya">Ya</a><a href="#join">Shakti</a><a href="#books">Books</a>
     </nav>
-  </header>
+  </div>
 
   <main id="main">
     <section class="hero" id="star" aria-label="The five-fold star">
@@ -25,11 +31,18 @@
         <div class="star" id="star-root"></div>
         <div class="hero-side">
           <div class="hero-title">
-            <p class="eyebrow">The Shiva Purana in five syllables</p>
-            <h1><span class="deva" lang="sa">न म शि वा य</span><span>Na Ma Shi Va Ya</span></h1>
+            <p class="eyebrow">The Shiva Purana</p>
+            <h1><span class="deva" lang="sa">न म शि वा य</span><span>Na Ma <em>Shi</em> Va Ya</span></h1>
+            <p class="summary"></p>
           </div>
           <div class="star-controls" id="star-controls"></div>
-          <aside class="panel" id="panel" aria-live="polite"></aside>
+          <div id="reading-view" role="tabpanel">
+            <div class="directory"></div>
+            <aside class="panel" id="panel" aria-live="polite">
+              <button class="panel-close" type="button" aria-label="Close">×</button>
+              <div id="panel-content"></div>
+            </aside>
+          </div>
         </div>
       </div>
     </section>
@@ -40,7 +53,7 @@
 
     <section class="books" id="books" aria-label="The seven books">
       <div class="section-head">
-        <p class="eyebrow">Nothing left out</p>
+        <p class="eyebrow">Sources and stories</p>
         <h2>The Seven Books</h2>
         <p class="lede">The Purana says it was once twelve books and a hundred thousand verses, until Vyasa condensed it into seven books of twenty-four thousand. Every story on this page comes from one of them.</p>
       </div>
@@ -54,6 +67,6 @@
   </main>
 
   <div class="sheet-scrim" id="sheet-scrim" hidden></div>
-  <script type="module" src="js/main.js"></script>
+  <script is:inline type="module" src="/shiva/js/main.js"></script>
 </body>
 </html>

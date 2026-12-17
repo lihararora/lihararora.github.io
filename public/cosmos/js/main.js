@@ -60,8 +60,7 @@ async function boot() {
   setupKeys();
   applyFilters(false);
   $('#stats').textContent = `${graph.N} stars · ${graph.edges.length} threads · ${graph.schema.galaxies.length} galaxies`;
-  $('#search').placeholder = isMobile() ? `Search ${graph.N} stars` : `Search ${graph.N} stars: Hanuman, Atman, Kashi...`;
-  $('#intro-lede').textContent = `${graph.N} deities and sages, avatars and asuras, saints, scriptures, ideas and holy places, drawn as stars and joined by ${graph.edges.length} threads of kinship, devotion, teaching and story.`;
+  $('#search').placeholder = isMobile() ? 'Search stars' : 'Search by name, text or place';
 
   app.classList.remove('booting');
   $('#loader').classList.add('done');
@@ -69,8 +68,7 @@ async function boot() {
 
   const routed = handleRoute(true);
   if (!routed) {
-    if (!localStorage.getItem('cosmos-intro-seen')) showIntro();
-    else cinematicArrival();
+    cinematicArrival();
   }
   window.addEventListener('hashchange', () => { if (!state.ignoreHash) handleRoute(false); state.ignoreHash = false; });
   window.cosmosReady = true;
@@ -81,26 +79,11 @@ function webglAvailable() {
 }
 
 // ------------------------------------------------------------------ intro
-function showIntro() {
-  const intro = $('#intro');
-  intro.hidden = false;
-  app.classList.add('intro-on');
-  state.cosmos.camera.position.set(0, 2600, 7600);
-  requestAnimationFrame(() => intro.classList.add('show'));
-  $('#enter').addEventListener('click', () => {
-    localStorage.setItem('cosmos-intro-seen', '1');
-    intro.classList.remove('show');
-    app.classList.remove('intro-on');
-    setTimeout(() => (intro.hidden = true), 900);
-    cinematicArrival();
-  }, { once: true });
-}
-
 function cinematicArrival() {
   const c = state.cosmos;
-  if (c.camera.position.length() < 2000) c.camera.position.set(0, 1100, 3800);
+  c.camera.position.set(0, 880, 860);
   c.controls.target.set(0, 0, 0);
-  c.flyHome({ duration: 4200, keepDirection: false });
+  c.flyHome({ duration: 1050, keepDirection: false });
 }
 
 // ------------------------------------------------------------------ chrome
@@ -114,7 +97,19 @@ function setupChrome() {
   $$('[data-close]').forEach((b) => b.addEventListener('click', () => (b.dataset.close === 'card' ? deselect() : closePanel())));
   $('#brand').addEventListener('click', (e) => { e.preventDefault(); resetView(); });
 
-  // the three wheels: of time, of life, and of the subtle body. Each is a full-screen view with its own link.
+  $('#recenter').addEventListener('click', resetView);
+  $$('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{
+    const c=state.cosmos;
+    const d=c.camera.position.distanceTo(c.controls.target)*Number(b.dataset.zoom);
+    c.flyTo(c.controls.target,Math.min(c.controls.maxDistance,Math.max(c.controls.minDistance,d)),{duration:360});
+  }));
+  mobileQuery.addEventListener('change',()=>{
+    state.labels.mobile = state.cosmos.mobile = isMobile();
+    state.labels.setGalaxyLabels(state.cosmos.layoutKey);
+    $('#search').placeholder = isMobile()? 'Search stars' : 'Search by name, text or place';
+  });
+
+  // the wheels: of time, of life, and of the subtle body. Each is a full-screen view with its own link.
   const wheelHooks = (key) => ({
     onOpen: () => {
       for (const [k, w] of Object.entries(state.wheels)) if (k !== key && w.isOpen) w.close();
@@ -187,7 +182,7 @@ function updateModeChip() {
 
 function updateViewShift() {
   updateModeChip();
-  const H = window.innerHeight;
+  const H = app.clientHeight;
   const narr = $('#narration');
   const narrH = narr.classList.contains('show') ? narr.getBoundingClientRect().height : 0;
   if (isMobile()) {
@@ -195,7 +190,7 @@ function updateViewShift() {
     const sheet = state.selected != null ? state.cardSheet : state.panel ? state.panelSheet : null;
     let bottom = 62;
     if (sheet && sheet.state !== 'closed') bottom += H * Math.min(0.56, sheet.state === 'full' ? 0.56 : sheet.peek);
-    if (narrH && !sheetEl) bottom = narrH;
+    if (narrH && !sheet) bottom = narrH;
     const top = 64, visibleCentre = (top + (H - bottom)) / 2;
     state.cosmos.setViewShift(0, H / 2 - visibleCentre);
     return;
@@ -395,7 +390,7 @@ function setLayout(key) {
     else if (state.mode === 'path' && state.path) cosmos.frameNodes(state.path.chain.map((s) => s.node));
     else if (state.mode === 'journey') cosmos.flyToNode(currentJourneyNode());
     else cosmos.flyHome();
-  }, 2700);
+  }, cosmos.reducedMotion ? 30 : 1490);
 }
 
 // ------------------------------------------------------------------ panels

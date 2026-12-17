@@ -8,6 +8,6 @@ There was a monkey, restless by his own nature, as all monkeys are. As if that w
 
 <!--more-->
 
-<cite>- Swami Vivekananda</cite>
+— Swami Vivekananda, [*Raja-Yoga*, “Pratyahara and Dharana”](https://en.wikisource.org/wiki/The_Complete_Works_of_Swami_Vivekananda/Volume_1/Raja-Yoga/Pratyahara_And_Dharana) (emphasis added)
 
 

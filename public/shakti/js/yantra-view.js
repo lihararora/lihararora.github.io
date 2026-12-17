@@ -1,3 +1,4 @@
+import { illuminate } from '../../dharma/illumination.js';
 // The Sri Yantra at the Goddess's heart. Every story is a light on one of the nine enclosures, read from the
 // outer square inward to the bindu. Three views of the same lights: Nine Rings, Her Texts, Follow Her.
 import { drawDevi } from './devi.js';
@@ -25,9 +26,10 @@ export function mountYantra(root, { controls, stories, texts, threads, onSelect,
     <div class="st-caption" aria-live="polite"></div>`;
   root.innerHTML = '<div class="st-stage"><div class="st-tip" hidden></div></div>';
   const stage = root.querySelector('.st-stage'), tip = root.querySelector('.st-tip'), caption = controls.querySelector('.st-caption');
-  const svg = el('svg', { viewBox: '-720 -1130 1440 1680', role: 'img', 'aria-label': 'The Sri Yantra at the heart of the Goddess, with every story as a light on its nine enclosures' });
+  const svg = el('svg', { viewBox: '-720 -1130 1440 1680', role: 'group', 'aria-label': 'The Sri Yantra at the heart of the Goddess, with every story as a light on its nine enclosures' });
   stage.prepend(svg);
   drawDevi(svg, { id: 'hero-devi' });
+  illuminate(svg, true);
   const { group: yantra, rings } = drawSriYantra(svg, 145);
   yantra.classList.add('hero-yantra');
 
@@ -56,7 +58,7 @@ export function mountYantra(root, { controls, stories, texts, threads, onSelect,
     const [x0, y0] = pol(520, a0), [x1, y1] = pol(520, a1);
     el('path', { d: `M${x0} ${y0} A520 520 0 0 1 ${x1} ${y1}`, class: 'st-arc', stroke: t.color }, gTexts);
     const [lx, ly] = pol(560, -90 + k * tSector);
-    const tx = el('text', { x: lx, y: ly, class: 'st-booklabel', fill: t.color, 'text-anchor': Math.abs(lx) < 60 ? 'middle' : lx > 0 ? 'start' : 'end' }, gTexts);
+    const tx = el('text', { x: lx, y: ly, class: 'st-booklabel', 'data-source': t.key, fill: t.color, 'text-anchor': Math.abs(lx) < 60 ? 'middle' : lx > 0 ? 'start' : 'end' }, gTexts);
     tx.textContent = t.short;
   });
 
@@ -109,7 +111,7 @@ export function mountYantra(root, { controls, stories, texts, threads, onSelect,
   let mode = 'rings';
   function select(id, user) {
     for (const [k, g] of dots) g.classList.toggle('sel', k === id);
-    if (user && mode === 'thread') { const i = thread.ids.indexOf(id); if (i >= 0) { step = i; drawThread(); return; } }
+    if (user && mode === 'thread') { stop(); const i = thread.ids.indexOf(id); if (i >= 0) { step = i; drawThread(); return; } }
     const s = stories.find((x) => x.id === id); lightRing(s.ring);
     onSelect(id);
   }
@@ -122,18 +124,17 @@ export function mountYantra(root, { controls, stories, texts, threads, onSelect,
     for (const [id, g] of dots) g.classList.toggle('dim', !!key && stories.find((s) => s.id === id).ring !== key);
   }
 
-  const modeBtns = [...controls.querySelectorAll('[data-mode]')], threadBox = controls.querySelector('.st-thread');
+  const threadBox = controls.querySelector('.st-thread');
   function setMode(m) {
     endIntro(); mode = m; stop();
-    modeBtns.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
+    tip.hidden = true;
     root.dataset.mode = m; threadBox.hidden = m !== 'thread'; gThread.innerHTML = '';
-    for (const g of dots.values()) g.classList.remove('dim', 'cur', 'past');
+    for (const g of dots.values()) g.classList.remove('sel', 'dim', 'cur', 'past');
     highlightRing(null);
-    if (m === 'texts') { place(textPos); caption.textContent = 'The same stories, gathered by the text they come from.'; } else place(ringPos);
-    if (m === 'rings') caption.textContent = 'Nine enclosures, from the outer square to the point at the centre. Tap a number, or a light.';
+    if (m === 'texts') { place(textPos); caption.textContent = 'Choose a source or select a light to read its story.'; } else place(ringPos);
+    if (m === 'rings') caption.textContent = 'Choose an enclosure or select a light on the yantra.';
     if (m === 'thread') { step = 0; drawThread(); }
   }
-  modeBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
 
   let thread = threads[0], step = 0, timer = null;
   const playBtn = controls.querySelector('[data-play]'), count = controls.querySelector('.st-count');
@@ -150,6 +151,8 @@ export function mountYantra(root, { controls, stories, texts, threads, onSelect,
     lightRing(s.ring);
     caption.innerHTML = `<span class="st-capact" style="color:${RING_COLORS[s.ring - 1]}">Ring ${s.ring} · ${RINGS[s.ring - 1].gloss}</span> ${s.title}`;
     count.textContent = `${step + 1} of ${ids.length}`;
+    controls.querySelector('[data-step="-1"]').disabled = step === 0;
+    controls.querySelector('[data-step="1"]').disabled = step === ids.length - 1;
     onSelect(s.id, { thread: true });
   }
   controls.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => { stop(); step = Math.max(0, Math.min(thread.ids.length - 1, step + +b.dataset.step)); drawThread(); }));
@@ -176,12 +179,12 @@ export function mountYantra(root, { controls, stories, texts, threads, onSelect,
   ];
   function endIntro() { introTimers.forEach(clearTimeout); introTimers = []; root.classList.remove('intro'); root.removeAttribute('data-step'); }
   function intro() {
-    if (reduced) { caption.textContent = 'Nine enclosures, from the outer square to the point at the centre. Tap a number, or a light.'; return; }
+    if (reduced) { caption.textContent = 'Choose an enclosure or select a light on the yantra.'; return; }
     root.classList.add('intro');
     LINES.forEach((line, i) => introTimers.push(setTimeout(() => { root.dataset.step = String(i + 1); caption.textContent = line; }, 400 + i * 1300)));
     introTimers.push(setTimeout(() => { endIntro(); caption.textContent = 'All of it is her. Every light is a story: tap a ring number, or a light.'; }, 400 + LINES.length * 1300 + 300));
   }
   svg.addEventListener('pointerdown', () => { if (root.classList.contains('intro')) endIntro(); }, { capture: true });
 
-  return { select, highlightRing, setMode, intro };
+  return { select, stop, highlightRing, setMode, intro };
 }

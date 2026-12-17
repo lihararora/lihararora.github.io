@@ -5,7 +5,7 @@ Personal site of Rahil Arora: security, fitness and mindfulness. Built with [Ast
 ## Develop
 
 ```sh
-npm install
+npm ci
 npm run dev       # http://localhost:4321
 npm run build     # static site in dist/
 npm run preview   # serve dist/
@@ -25,7 +25,7 @@ description: Optional one-line summary for search and social cards
 draft: false
 ---
 
-Opening paragraph, shown as the excerpt on the home page.
+Opening paragraph, used in the excerpt.
 
 <!--more-->
 
@@ -43,20 +43,24 @@ Push to `master` and the site deploys in about a minute.
 | `src/data/quotes.json` | Quotes to Live By |
 | `src/lib/site.ts` | Navigation, social links, topics and their colours, helpers |
 | `src/layouts/`, `src/components/` | Page shell and building blocks |
-| `src/styles/global.css` | All styles (tokens at the top) |
-| `src/scripts/sky.js` | Background stars, Sanatan Cosmos card, topic filters, rotating quote, mobile menu |
-| `src/scripts/blackhole.js` | The home page animation: mind, body and security drawn into the soul |
-| `public/cosmos/` | Sanatan Cosmos, a static copy served at `/cosmos/` |
+| `src/styles/global.css` | Journal styles |
+| `src/components/SiteHeader.astro`, `src/scripts/navigation.js` | Shared header and mobile menu |
+| `src/scripts/site.js` | Topic filters and shuffled quotes |
+| `src/pages/{cosmos,shiva,shakti}/index.astro` | Dharma pages with the site header above the project controls |
+| `public/{cosmos,shiva,shakti}/` | Project data, fonts, styles and scripts |
+| `public/dharma/` | Shared artwork, controls and styles for Shiva and Shakti |
 | `public/` | Images, fonts, favicon, `CNAME`, `keybase.txt` |
+| `art/` | Optional artwork generators. Run from the repo root with Python, NumPy and Pillow. The finished images are checked in. |
 
-## Updating Sanatan Cosmos
+## Updating Dharma projects
 
-`public/cosmos/` is a copy of the Sanatan Cosmos site, with a link back to the home page added to its top bar.
-After changing Sanatan Cosmos, rebuild it and sync the copy (this re-adds the back link):
+Run the relevant sync command from this repository. The scripts copy shared assets and modules while preserving this site's Astro pages, styles and customized JavaScript. Review upstream changes to those files separately. Check the diff and run `npm run build` before pushing.
 
 ```sh
 (cd ../sanatan-cosmos && node tools/build.mjs)
 node scripts/sync-cosmos.mjs ../sanatan-cosmos
+node scripts/sync-shiva.mjs ../shiva
+node scripts/sync-shakti.mjs ../shakti
 ```
 
 ## Analytics
